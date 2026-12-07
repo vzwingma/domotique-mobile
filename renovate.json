@@ -31,7 +31,7 @@
         "/^expo/",
         "/^react$/"
       ],
-      "prCreation": "draft",
+      "draftPR": true,
       "automerge": false
     },
     {
