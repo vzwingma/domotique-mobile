@@ -23,6 +23,7 @@ Cet index liste uniquement les plans et leur **statut global**.
 | AP-002 | [`002_typescript_ci_remediation.plan.md`](./002_typescript_ci_remediation.plan.md) | Remédiation CI TypeScript (`tsc --noEmit`) | ✅ COMPLÉTÉ |
 | AP-003 | [`003_sonarcloud_remediation.plan.md`](./003_sonarcloud_remediation.plan.md) | Remédiation SonarCloud (Reliability + Maintainability) | ✅ COMPLÉTÉ |
 | AP-004 | [`004_fix_race_condition_post_commande.plan.md`](./004_fix_race_condition_post_commande.plan.md) | Fix race condition affichage état post-commande (volet/lumière/thermostat) | ✅ COMPLÉTÉ |
+| AP-006 | [`006_echelle_segmentee_slider_volets.plan.md`](./006_echelle_segmentee_slider_volets.plan.md) | Échelle segmentée du slider des volets en previewV (issue #330) | ✅ COMPLÉTÉ |
 
 ---
 
@@ -34,4 +35,4 @@ Cet index liste uniquement les plans et leur **statut global**.
 
 ---
 
-**Dernière mise à jour :** 2026-06-01
+**Dernière mise à jour :** 2026-11-10
