@@ -37,8 +37,8 @@ export const ViewBlindDevice: React.FC<ViewBlindDeviceProps> = ({ device }) => {
     </PrimaryIconAction>
   );
 
-  const sliderComponent = isDimmable && PROFILE !== undefined && PROFILE === PROFILES_ENV.V
-    ? (
+  const isSegmentedProfile = PROFILE !== undefined && PROFILE === PROFILES_ENV.V;
+  const segmentedSlider = (
       <SegmentedBlindSlider
         accessibilityLabel={`Position volet ${device.name}`}
         disabled={!device.isActive}
@@ -50,9 +50,8 @@ export const ViewBlindDevice: React.FC<ViewBlindDeviceProps> = ({ device }) => {
           setFlagLabel(false);
         }}
       />
-    )
-    : isDimmable
-    ? (
+  );
+  const standardSlider = (
       <Slider
         disabled={!device.isActive}
         style={device.isActive ? stylesListsDevices.slider : stylesListsDevices.sliderDisabled}
@@ -66,8 +65,11 @@ export const ViewBlindDevice: React.FC<ViewBlindDeviceProps> = ({ device }) => {
           setFlagLabel(false);
         }}
       />
-    )
-    : null;
+  );
+  let sliderComponent = null;
+  if (isDimmable) {
+    sliderComponent = isSegmentedProfile ? segmentedSlider : standardSlider;
+  }
 
   const summary = device.isGroup
     ? getBlindGroupSummary(device, domoticzDevicesData)
