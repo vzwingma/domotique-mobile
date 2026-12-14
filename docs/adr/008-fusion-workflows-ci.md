@@ -79,4 +79,4 @@ Nous retenons l'**Option B — scoping non-chevauchant**.
 
 - `.github/workflows/ci.yml`, `.github/workflows/build-on-all.yml` (état avant décision)
 - `renovate.json` (`requiredStatusChecks: ["CI Pipeline"]`)
-- Plan d'Action : [`.claude/plans/001_modernisation-technique-frontend.plan.md`](../../.claude/plans/001_modernisation-technique-frontend.plan.md)
+- Plan d'Action : [`docs/plans/001_modernisation-technique-frontend.plan.md`](../plans/001_modernisation-technique-frontend.plan.md)

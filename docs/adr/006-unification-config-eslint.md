@@ -67,4 +67,4 @@ Nous retenons l'**Option B** : intégrer `eslint-config-expo/flat` dans `eslint.
 
 - `eslint.config.js`, `.eslintrc.js` (état avant décision)
 - `node_modules/eslint-config-expo/package.json` (export flat vérifié)
-- Plan d'Action : [`.claude/plans/001_modernisation-technique-frontend.plan.md`](../../.claude/plans/001_modernisation-technique-frontend.plan.md)
+- Plan d'Action : [`docs/plans/001_modernisation-technique-frontend.plan.md`](../plans/001_modernisation-technique-frontend.plan.md)

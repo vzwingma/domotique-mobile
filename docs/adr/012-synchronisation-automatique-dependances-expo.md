@@ -94,4 +94,4 @@ Après tout ajout de dépendance, rejouer l'inventaire des endpoints Expo (`api.
 - [ADR-001](001-expo-doctor-gate-validation.md) — gate `expo-doctor` (inchangé par cette décision)
 - [ADR-007](007-processus-veille-majors-expo-react.md) — revue trimestrielle, remèdes Renovate à réévaluer si le symptôme de PR bloquées se manifeste
 - `.github/workflows/expo-sdk-sync.yml`, `.github/workflows/ci.yml`
-- Plan d'Action : [`.claude/plans/002_synchronisation-dependances-expo.plan.md`](../../.claude/plans/002_synchronisation-dependances-expo.plan.md)
+- Plan d'Action : [`docs/plans/002_synchronisation-dependances-expo.plan.md`](../plans/002_synchronisation-dependances-expo.plan.md)

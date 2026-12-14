@@ -1,6 +1,6 @@
 # Plan d'Action : Mise en page adaptée tablette (Galaxy Tab S6) — grille responsive par breakpoint
 
-**Document :** `.claude/plans/003_layout-tablette.plan.md`
+**Document :** `docs/plans/003_layout-tablette.plan.md`
 **Date de création :** 2026-09-15
 **Statut :** ⏳ Planifié
 **Objectif Prioritaire :** MEDIUM
@@ -185,7 +185,7 @@ Ce plan fait suite à la consultation ARCos (Gate #0) : 3 options comparées, **
 ### Critères de Réussite
 ✅ Section "Responsive / Breakpoints" ajoutée à `docs/ARCHITECTURE.md`
 ✅ ADR créé à `docs/adr/013-adaptation-responsive-tablette-grille-breakpoint.md` (contenu ARCos, numéro vérifié au moment de l'exécution)
-✅ `.claude/plans/README.md` mis à jour (statut plan 003)
+✅ `docs/plans/README.md` mis à jour (statut plan 003)
 ✅ Documentation cohérente avec le code livré (pas de dérive)
 
 ### Tâches (Agent: DOCly (🟣 DOC))
@@ -205,7 +205,7 @@ Ce plan fait suite à la consultation ARCos (Gate #0) : 3 options comparées, **
 - **Acceptation :** ✓ ADR créé, numéro séquentiel correct, contenu fidèle à la décision validée Gate #0
 
 #### T5.3 - Mettre à jour l'index des plans
-- **Fichier(s) :** `.claude/plans/README.md`
+- **Fichier(s) :** `docs/plans/README.md`
 - **Couvrir / Implémenter :**
   - Déplacer le plan 003 vers "Plans archivés" avec statut ✅ Complété à la clôture (Gate #4)
 - **Acceptation :** ✓ Index synchronisé avec le statut réel du plan
@@ -231,7 +231,7 @@ Ce plan fait suite à la consultation ARCos (Gate #0) : 3 options comparées, **
 ### DOCly (🟣 DOC) Agent
 - T5.1 : Section Responsive dans `docs/ARCHITECTURE.md`
 - T5.2 : ADR `docs/adr/013-...md`
-- T5.3 : Mise à jour `.claude/plans/README.md`
+- T5.3 : Mise à jour `docs/plans/README.md`
 - **Livrable :** Documentation à jour, ADR posé, index des plans synchronisé
 - **Durée estimée :** 0,5 jour
 

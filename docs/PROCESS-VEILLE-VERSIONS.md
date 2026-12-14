@@ -36,7 +36,7 @@ Ce dispositif ne définit **aucune cadence de revue humaine** — c'est l'objet 
    - Impact sur les dépendances verrouillées (`react-native-svg`, etc.)
 4. Décider, par major :
    - **Reporter** — documenter pourquoi (ex. effort/bénéfice défavorable pour l'instant)
-   - **Planifier** — ouvrir un futur Plan d'Action dédié (`.claude/plans/`)
+   - **Planifier** — ouvrir un futur Plan d'Action dédié (`docs/plans/`)
    - **Fermer** — si la mise à jour n'est plus pertinente
 
 ### Alerte automatisée mensuelle (filet de sécurité)

@@ -71,4 +71,4 @@ Nous retenons l'**Option B** : revue trimestrielle manuelle **+** alerte automat
 ## Références
 
 - `renovate.json` (règles `packageRules` majors Expo/React/RN, `dependencyDashboard`)
-- Plan d'Action : [`.claude/plans/001_modernisation-technique-frontend.plan.md`](../../.claude/plans/001_modernisation-technique-frontend.plan.md)
+- Plan d'Action : [`docs/plans/001_modernisation-technique-frontend.plan.md`](../plans/001_modernisation-technique-frontend.plan.md)

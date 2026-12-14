@@ -101,4 +101,4 @@ Nous retenons l'**Option C** : conserver le workflow EAS existant tel quel pour 
 - `eas.json` (5 profils Android)
 - `.eas/workflows/android-build-main-workflow.yml` (EAS Workflow natif, builds `previewV`/`previewC` automatiques sur push `main`)
 - `.github/workflows/ci.yml`, `.github/workflows/build-on-all.yml` (usage existant de `EXPO_TOKEN`, mécanisme distinct des EAS Workflows)
-- Plan d'Action : [`.claude/plans/001_modernisation-technique-frontend.plan.md`](../../.claude/plans/001_modernisation-technique-frontend.plan.md)
+- Plan d'Action : [`docs/plans/001_modernisation-technique-frontend.plan.md`](../plans/001_modernisation-technique-frontend.plan.md)

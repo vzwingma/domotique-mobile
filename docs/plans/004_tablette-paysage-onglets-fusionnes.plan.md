@@ -1,6 +1,6 @@
 # Plan d'Action : Tablette en paysage — onglets fusionnés sur 2 colonnes
 
-**Document :** `.claude/plans/004_tablette-paysage-onglets-fusionnes.plan.md`
+**Document :** `docs/plans/004_tablette-paysage-onglets-fusionnes.plan.md`
 **Date de création :** 2026-10-01
 **Statut :** ✅ Complété (2026-10-01)
 **Objectif Prioritaire :** MEDIUM

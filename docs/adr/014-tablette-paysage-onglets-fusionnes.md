@@ -66,7 +66,7 @@ Réduire la barre à 3 boutons en paysage a été écarté : le besoin demande e
 
 ## Références
 
-- Plan d'Action : [`.claude/plans/004_tablette-paysage-onglets-fusionnes.plan.md`](../../.claude/plans/004_tablette-paysage-onglets-fusionnes.plan.md)
+- Plan d'Action : [`docs/plans/004_tablette-paysage-onglets-fusionnes.plan.md`](../plans/004_tablette-paysage-onglets-fusionnes.plan.md)
 - [ADR-013](./013-adaptation-responsive-tablette-grille-breakpoint.md)
 - [docs/ARCHITECTURE.md § Responsive / Breakpoints](../ARCHITECTURE.md#-responsive--breakpoints)
 - [docs/DEPLOIEMENT.md](../DEPLOIEMENT.md)

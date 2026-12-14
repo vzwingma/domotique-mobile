@@ -79,5 +79,5 @@ Nous formalisons **EAS Credentials** (`eas credentials`, géré côté plateform
 - `android/app/build.gradle` (généré, gitignored — commentaire natif React Native sur le keystore de production)
 - `eas.json` (profil `production`, `submit.production`)
 - `.gitignore` (exclusion `android/`, `*.jks`, `*.p12`, `*.key`)
-- Plan d'Action : [`.claude/plans/001_modernisation-technique-frontend.plan.md`](../../.claude/plans/001_modernisation-technique-frontend.plan.md)
+- Plan d'Action : [`docs/plans/001_modernisation-technique-frontend.plan.md`](../plans/001_modernisation-technique-frontend.plan.md)
 - ADR 010 — [Stratégie de build et déploiement EAS](./010-strategie-build-deploiement-eas.md)

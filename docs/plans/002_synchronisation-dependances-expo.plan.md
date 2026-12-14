@@ -1,6 +1,6 @@
 # Plan d'Action : Synchronisation automatique des dépendances Expo
 
-**Document :** `.claude/plans/002_synchronisation-dependances-expo.plan.md`
+**Document :** `docs/plans/002_synchronisation-dependances-expo.plan.md`
 **Date de création :** 2026-07-28
 **Statut :** ✅ Complété (implémentation en un lot — Gate humain via plan mode validé le 2026-07-28)
 **Objectif Prioritaire :** HIGH
@@ -151,7 +151,7 @@ Règle obligatoire du `CLAUDE.md` racine : toute initiative d'infrastructure pro
 ### Critères de Réussite
 ✅ ADR-012 rédigé, statut Accepté
 ✅ Ce plan créé et renseigné
-✅ Index `.claude/plans/README.md` mis à jour
+✅ Index `docs/plans/README.md` mis à jour
 
 ### Tâches (réalisées dans cette session)
 
@@ -160,7 +160,7 @@ Règle obligatoire du `CLAUDE.md` racine : toute initiative d'infrastructure pro
 - **Acceptation :** ✅ Contexte, décision, ≥2 alternatives comparées, conséquences (dont le risque assumé de ne pas geler Renovate), références croisées avec ADR-001 et ADR-007
 
 #### T5.2 - Mettre à jour l'index des plans
-- **Fichier :** `.claude/plans/README.md`
+- **Fichier :** `docs/plans/README.md`
 - **Acceptation :** ✅ Ligne ajoutée à la table des plans archivés
 
 ---
@@ -185,6 +185,6 @@ Règle obligatoire du `CLAUDE.md` racine : toute initiative d'infrastructure pro
 | `.github/workflows/ci.yml` | Modifié (Phase 4) |
 | `.github/workflows/quick-check.yml` | Modifié (Phase 4) |
 | `docs/adr/012-synchronisation-automatique-dependances-expo.md` | Créé (Phase 5) |
-| `.claude/plans/002_synchronisation-dependances-expo.plan.md` | Créé (ce fichier) |
-| `.claude/plans/README.md` | Modifié (Phase 5) |
+| `docs/plans/002_synchronisation-dependances-expo.plan.md` | Créé (ce fichier) |
+| `docs/plans/README.md` | Modifié (Phase 5) |
 | `renovate.json` | Inchangé (décision actée) |

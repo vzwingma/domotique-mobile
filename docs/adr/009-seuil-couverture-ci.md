@@ -95,4 +95,4 @@ Nous retenons l'**Option B** : documenter explicitement que le blocage réel est
 - `sonar-project.properties` (`sonar.qualitygate.wait=true`)
 - Mesure de couverture : `npm test -- --watchAll=false --coverage` exécuté le 2026-07-07 (869 tests, 40 suites)
 - `CLAUDE.md` — cibles de couverture par couche
-- Plan d'Action : [`.claude/plans/001_modernisation-technique-frontend.plan.md`](../../.claude/plans/001_modernisation-technique-frontend.plan.md)
+- Plan d'Action : [`docs/plans/001_modernisation-technique-frontend.plan.md`](../plans/001_modernisation-technique-frontend.plan.md)

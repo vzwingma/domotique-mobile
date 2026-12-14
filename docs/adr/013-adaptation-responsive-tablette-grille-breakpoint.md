@@ -49,7 +49,7 @@ Introduction d'un hook `useResponsiveColumns()` basé sur `useWindowDimensions()
 
 ## Références
 
-- Plan d'Action : [`.claude/plans/003_layout-tablette.plan.md`](../../.claude/plans/003_layout-tablette.plan.md)
+- Plan d'Action : [`docs/plans/003_layout-tablette.plan.md`](../plans/003_layout-tablette.plan.md)
 - `hooks/useResponsiveColumns.ts`
 - `app/components/thermostat.component.tsx`
 - [docs/ARCHITECTURE.md § Responsive / Breakpoints](../ARCHITECTURE.md#-responsive--breakpoints)

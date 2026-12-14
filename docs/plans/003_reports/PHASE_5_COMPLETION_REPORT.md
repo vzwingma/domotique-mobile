@@ -54,7 +54,7 @@
 **Date Fin :** 2026-09-15
 
 **Fichiers Modifiés / Créés :**
-- `.claude/plans/README.md` (modifié)
+- `docs/plans/README.md` (modifié)
 
 **Résultats Quantifiés :**
 - Ligne du plan 003 (section "Plans actifs") mise à jour : statut passé de "⏳ Planifié — Gate #1 en attente" à "⏳ Phase 5 en cours (Documentation) — Phases 1-4 ✅ complétées et validées (code + tests, 940/940 verts, Gate #3 franchi)"
@@ -71,7 +71,7 @@
 **Critères de Réussite Atteints :**
 - ☑ Section Responsive/Breakpoints ajoutée à `docs/ARCHITECTURE.md`
 - ☑ ADR créé au bon numéro séquentiel (013)
-- ☑ `.claude/plans/README.md` synchronisé
+- ☑ `docs/plans/README.md` synchronisé
 - ☑ Documentation cohérente avec le code livré (vérification croisée effectuée : seuils, `dialSize`, écrans concernés, hors-périmètre — tous conformes au code réel)
 
 **Bloqueurs :** —
