@@ -44,7 +44,7 @@ test('affiche le libellé', () => { render(<MonComposant />); expect(screen.getB
 - **Vide / null** : données absentes ou partielles
 - **Erreurs** : [CODES_ERREUR_PERTINENTS, ex. 401/403, 404, 500] et comportement attendu
 - **Interactions** : actions utilisateur ou appels d'API selon le type de composant
-- **Régression** : casser volontairement le code doit faire échouer au moins un test
+- **Régression** : fausser un mock ou une fixture côté test doit faire échouer au moins un test (jamais de modification du code de production)
 
 ## Ce que QALvin ne fait PAS
 

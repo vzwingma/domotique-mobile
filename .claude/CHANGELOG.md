@@ -5,6 +5,14 @@
 
 ---
 
+## Audit des prompts — 2026-12-14 (skills)
+
+- `conventions-orchestrator` : suppression de l'exception « tâche triviale » (contredisait la frontière de rôle de MAINa).
+- `parallel-guide` : parallélisation dans le même checkout sur fichiers disjoints ; worktree seulement à la demande
+  du 👤, qui fusionne (MAINa ne modifie pas le code). Aucune version d'agent modifiée.
+
+---
+
 ## AP 006 — 2026-10-15
 
 - Documentation alignée sur la projection vérifiée vers GitHub Copilot CLI uniquement.
@@ -66,6 +74,7 @@
 - **v4.1 → v4.2** : Description réduite. Delegation gardee concise ; workflow global deplace vers `.claude/README.md`.
 - **v4.2 → v4.3** : Suppression des blocs inline « opérations destructives » + « `.copilotignore` » (couverts par skills `safety-rules` + `copilotignore`, `applyTo: **`).
 - **v4.3 → v4.4** (AP 005 P2-P5) : Frontmatter natif (`model: sonnet`, `tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill`, `skills: [plan-phase-execution]`) ; retrait `applyTo`/`agents`. Tâches reçues du Plan d'Action (MAINa) ; preuve exigée (build + lint + tests existants) ; relais DOCly après Gate #3 uniquement ; questions via `❓ Questions pour 👤`. P3 : préchargement skill `conventions-dev` (remplace la lecture de `.claude/instructions/dev.instructions.md`), section parallélisation → skill `parallel-guide`. P5 : relais via bloc `handoff` (preuves build/lint/tests).
+- **v4.4 → v4.5** (audit des prompts du 2026-12-14) : méthodologie, checklists et cas génériques condensés en une liste d'attendus et le livrable.
 
 ---
 
@@ -87,6 +96,8 @@
 - **v4.2 → v4.3** : Suppression des blocs inline « opérations destructives » + « `.copilotignore` » (couverts par skills `safety-rules` + `copilotignore`, `applyTo: **`).
 - **v4.3 → v4.4** : Agent rendu stack-neutre — React/Jest retirés du corps générique au profit de principes de test framework-agnostiques. Concret React/Testing Library conservé en exemples/placeholders dans `qa.instructions.template.md`.
 - **v4.4 → v4.5** (AP 005 P2-P5) : Frontmatter natif (`model: sonnet`, `tools: Read, Edit, Write, Bash, Grep, Glob, TodoWrite, Skill`, `skills: [plan-phase-execution]`) ; retrait `applyTo`/`agents`. Intervient après Gate #2, relais DOCly après Gate #3 ; questions via `❓ Questions pour 👤` ; séparateur parasite retiré. P3 : préchargement skill `conventions-qa` (remplace la lecture de `.claude/instructions/qa.instructions.md`), section parallélisation → skill `parallel-guide`. P5 : preuves obligatoires (résultats, couverture vs seuil, détection de régression) + bloc `handoff`.
+- **v4.5 → v4.6** (audit des prompts 2026-12-14) : détection de régression prouvée en faussant un mock ou une fixture côté test ; l'ancienne consigne (casser le code de production) contredisait la frontière de rôle de QALvin.
+- **v4.6 → v4.7** (audit des prompts du 2026-12-14) : tutoriel de test générique (orienté front) condensé en exigences de test ; preuves avant handoff inchangées.
 
 ---
 
@@ -106,3 +117,5 @@
 - **v4.1 → v4.2** : Description réduite. Vue transverse centralisee dans `.claude/README.md`.
 - **v4.2 → v4.3** : Suppression des blocs inline « opérations destructives » + « `.copilotignore` » (couverts par skills `safety-rules` + `copilotignore`, `applyTo: **`).
 - **v4.3 → v4.4** (AP 005 P2-P5) : Frontmatter natif (`model: sonnet`, `tools: Read, Edit, Write, Grep, Glob, Skill`, `skills: [plan-phase-execution, adr-writing]`) ; retrait `applyTo`/`agents`. Intervient après Gate #3 ; questions via `❓ Questions pour 👤`. P3 : préchargement skill `conventions-doc` (remplace la lecture de `.claude/instructions/doc.instructions.md`), section parallélisation → skill `parallel-guide`. P5 : bloc `handoff` ; exception : rédaction ADR `Proposée` entre Gate #0 et Gate #1.
+- **v4.4 → v4.5** (audit des prompts 2026-12-14) : exemples de code vérifiés contre le code (DOCly n'exécute rien) ; ambiguïtés remontées via `❓ Questions pour 👤` ; contenu ADR reçu de MAINa (skill `adr-writing` aligné).
+- **v4.5 → v4.6** (audit des prompts du 2026-12-14) : méthodologie, double checklist et cas génériques condensés en priorité, exigences et sortie.

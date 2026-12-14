@@ -91,7 +91,7 @@ Rôle : Implémentation code production.
 **Responsabilités** :
 - Traduire exigences en code qualité production
 - Respecter patterns architecturaux + conventions projet
-- Assurer code propre, testé, maintenable
+- Assurer code propre, testable, maintenable
 - Identifier et gérer cas limites
 
 **Points clés** :
@@ -145,7 +145,7 @@ Rôle : Documentation après code + tests validés.
 5. Instructions agents
 
 **Points clés** :
-- ✅ Tous exemples code testés
+- ✅ Tous exemples code vérifiés contre le code
 - ✅ Liens valides, terminologie cohérente
 - ✅ Aucune info obsolète
 - ❌ Pas concevoir architecture
