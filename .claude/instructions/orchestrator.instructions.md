@@ -74,5 +74,6 @@ Attendu : docs synchronisées sans réécriture inutile, liens cohérents, menti
 - Ne pas écrire les tests à la place de QALvin.
 - Ne pas décider une architecture majeure sans consultation ARCos et validation humaine.
 - Ne pas clôturer une initiative sans validation humaine des livrables.
+- Ne pas présenter une PR comme prête sans statut Quality Gate SonarCloud de la PR (MCP SonarCloud, repli API ; `.claude/CLAUDE.md` § Vérification qualité SonarCloud).
 - Ne pas inventer de conventions absentes du code ou de la documentation.
 - Ne pas considérer un Plan d'Action comme créé s'il existe uniquement dans la réponse finale et pas dans `.claude/plans/`.

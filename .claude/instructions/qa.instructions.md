@@ -21,6 +21,7 @@ Procédure détaillée : skill `plan-phase-execution`.
 - Vérification que les tests passent (`npm test`)
 - Vérification `expo-doctor` (`npm run validate:expo`) en plus des tests
 - Vérification TypeScript stricte (`npm run typecheck`) en plus des tests et d'Expo
+- Vérification SonarCloud de la PR (après job `sonarqube-scan`) : Quality Gate `vzwingma_domotique-mobile` = `OK`, aucune nouvelle issue, via MCP SonarCloud (repli API `sonarcloud.io`). Résultat cité dans rapport de phase. Détail : `.claude/CLAUDE.md` § Vérification qualité SonarCloud
 
 ## Stack de test
 
@@ -49,7 +50,7 @@ npm test -- app/services/__tests__/ClientHTTP.service.test.ts
 npm test -- --testNamePattern="doit appeler callDomoticz avec succès"
 ```
 
-Rapport couverture généré dans `coverage/` (lu par SonarQube via `sonar-project.properties`).
+Rapport couverture généré dans `coverage/` (lu par SonarCloud via `sonar-project.properties`). Quality Gate SonarCloud sans condition couverture : seuils couverture = cibles projet (`.claude/CLAUDE.md`), pas la Gate.
 
 ## Ce qu'il faut tester
 
