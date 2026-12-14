@@ -66,6 +66,27 @@ Conventions détaillées par rôle → `.claude/instructions/*.instructions.md`.
 - Pas de tests E2E/intégration actuellement
 - Renovate : patches auto-merge, majors en draft PR
 
+### Vérification qualité SonarCloud (avant PR)
+
+Projet SonarCloud `vzwingma_domotique-mobile` (organisation `vzwingma-github`), sources `app/`, `components/`, `hooks/` (`sonar-project.properties`). Analyse = job `sonarqube-scan` de `.github/workflows/ci.yml`, lancé sur chaque PR vers `main`/`develop`.
+
+Avant de déclarer une PR prête :
+
+1. Attendre fin du job `sonarqube-scan` sur la PR.
+2. Via **MCP SonarCloud** : Quality Gate de la PR (`get_project_quality_gate_status`, `projectKey=vzwingma_domotique-mobile`, `pullRequest=<n>`) + issues ouvertes de la PR (`search_sonar_issues_in_projects`, `projects=["vzwingma_domotique-mobile"]`, `pullRequestId=<n>`) + hotspots non revus.
+3. Gate KO ou nouvelle issue (bug, vulnérabilité, code smell) : corriger dans la PR, sinon justifier dans sa description. ⛔ Jamais modifier la Quality Gate partagée ni passer une issue en « won't fix » / « false positive » sans accord développeur.
+4. Citer résultat (statut Gate, nb issues) dans message de fin ou description de PR.
+
+MCP non chargé dans la session → repli API `sonarcloud.io` (publique ; en session cloud, accès authentifié injecté par le proxy, aucun jeton à manipuler) :
+
+```bash
+curl -s "https://sonarcloud.io/api/qualitygates/project_status?projectKey=vzwingma_domotique-mobile&pullRequest=<n>"
+curl -s "https://sonarcloud.io/api/issues/search?componentKeys=vzwingma_domotique-mobile&pullRequest=<n>&resolved=false"
+curl -s "https://sonarcloud.io/api/hotspots/search?projectKey=vzwingma_domotique-mobile&pullRequest=<n>&status=TO_REVIEW"
+```
+
+`api.sonarcloud.io` inutile (bloqué en session cloud). Aucune des deux voies accessible → le dire : jamais annoncer une vérification non exécutée. Conditions de la Gate (new code) : lire celles renvoyées par `project_status`, ne pas les supposer ; couverture locale de référence = Jest (`npm test -- --watchAll=false --coverage`).
+
 ---
 
 ## Règle obligatoire MAINa — Plan + ADR

@@ -58,7 +58,7 @@ Attendu : code focalisé, liste fichiers modifiés, hypothèses, vérifications 
 
 ### Vers QALvin
 
-Inclure : changements DEVon, cas nominaux, erreurs, limites, composants/services à couvrir, commande de test ciblée si possible (`npm test`, `npm run typecheck`, `npm run validate:expo`).
+Inclure : changements DEVon, cas nominaux, erreurs, limites, composants/services à couvrir, commande de test ciblée si possible (`npm test`, `npm run typecheck`, `npm run validate:expo`), puis vérification SonarCloud de la PR (Quality Gate + issues, `.claude/CLAUDE.md` § Vérification qualité SonarCloud).
 
 Attendu : tests créés/modifiés, résultats, couverture si mesurée, points bloquants.
 

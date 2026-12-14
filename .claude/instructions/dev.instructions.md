@@ -76,6 +76,10 @@ callDomoticz(SERVICES_URL.CMD_BLINDS_LIGHTS_ON_OFF, params);
 - Couleurs dans `app/enums/Colors.ts`.
 - Pas hardcoder URLs ou clés API dans composants.
 
+## Avant PR — SonarCloud
+
+- Avant de déclarer une PR prête : Quality Gate `vzwingma_domotique-mobile` de la PR = `OK` et aucune nouvelle issue, vérifiés via MCP SonarCloud après job `sonarqube-scan` (repli : API `sonarcloud.io`). Corriger ou justifier dans la PR ; jamais toucher la Quality Gate partagée. Détail : `.claude/CLAUDE.md` § Vérification qualité SonarCloud.
+
 ## Ce que tu ne fais PAS
 
 - Pas modifier fichiers `*.test.[tsx|ts]` (rôle de 🟢 QALvin).

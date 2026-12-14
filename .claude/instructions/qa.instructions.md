@@ -21,6 +21,7 @@ Procédure détaillée : skill `plan-phase-execution`.
 - Vérification que les tests passent (`npm test`)
 - Vérification `expo-doctor` (`npm run validate:expo`) en plus des tests
 - Vérification TypeScript stricte (`npm run typecheck`) en plus des tests et d'Expo
+- Vérification SonarCloud de la PR : Quality Gate `vzwingma_domotique-mobile` = `OK` et aucune nouvelle issue (MCP SonarCloud, repli API `sonarcloud.io`), après job `sonarqube-scan`. Résultat cité dans les preuves du rapport de phase. Détail : `.claude/CLAUDE.md` § Vérification qualité SonarCloud.
 
 ## Stack de test
 
