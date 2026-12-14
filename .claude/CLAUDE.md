@@ -61,10 +61,34 @@ Conventions détaillées par rôle → `.claude/instructions/*.instructions.md`.
 
 ### État du projet
 
-- CI : GitHub Actions (lint + tests + coverage), SonarQube gate ≥80%
+- CI : GitHub Actions (lint + tests + coverage) + job `sonarqube-scan` (SonarCloud, aussi sur PR vers `main`/`develop`)
+- Quality Gate SonarCloud « Budget-Quality Gate » (new code) : notes fiabilité/sécurité/maintenabilité A, duplication ≤ 3 %, hotspots 100 % revus. Pas de condition couverture (seuils couverture = cibles ci-dessous + ADR-009)
 - Couverture cible : controllers 100%, services ≥90%, composants ≥70%, modèles ≥85%
 - Pas de tests E2E/intégration actuellement
 - Renovate : patches auto-merge, majors en draft PR
+
+---
+
+## Vérification qualité SonarCloud (avant PR)
+
+Projet `vzwingma_domotique-mobile`, organisation `vzwingma-github` (`sonar-project.properties`, sources `app`, `components`, `hooks`).
+
+Toute PR (code, tests, config analysée) :
+
+1. Attendre fin job `sonarqube-scan` (`.github/workflows/ci.yml`) sur la PR.
+2. Via **MCP SonarCloud** : Quality Gate PR (`get_project_quality_gate_status`, `projectKey=vzwingma_domotique-mobile`, `pullRequest=<n>`) + issues ouvertes PR (`search_sonar_issues_in_projects`, `projects=["vzwingma_domotique-mobile"]`, `pullRequestId=<n>`) + hotspots non revus.
+3. Gate KO ou nouvelle issue : corriger dans PR ou justifier dans description PR. ⛔ Jamais modifier Quality Gate partagée ni passer issue « won't fix » / « false positive » sans accord développeur.
+4. Citer résultat (statut Gate, nb issues) dans message fin / description PR / rapport de phase.
+
+MCP absent de la session → repli API `sonarcloud.io` (publique, `api.sonarcloud.io` non utilisé) :
+
+```bash
+curl -s "https://sonarcloud.io/api/qualitygates/project_status?projectKey=vzwingma_domotique-mobile&pullRequest=<n>"
+curl -s "https://sonarcloud.io/api/issues/search?componentKeys=vzwingma_domotique-mobile&pullRequest=<n>&resolved=false"
+curl -s "https://sonarcloud.io/api/hotspots/search?projectKey=vzwingma_domotique-mobile&pullRequest=<n>&status=TO_REVIEW"
+```
+
+Aucun des deux accessible → le dire. Jamais annoncer vérification non exécutée. PR docs seules (`*.md`, `.claude/`) : Gate souvent OK sans nouveau code, citer quand même statut.
 
 ---
 
