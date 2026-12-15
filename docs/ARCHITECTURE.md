@@ -227,11 +227,10 @@ domoticz-mobile/
 │   └── workflows/
 │       └── android-build-main-workflow.yml  # EAS Workflow natif (builds previewV/previewC sur push main)
 ├── .github/                          # Configuration GitHub
-│   ├── workflows/
-│   │   ├── ci.yml                    # CI complet (lint, test, build, Sonar) — main/develop
-│   │   ├── quick-check.yml           # CI allégé (lint, test) — autres branches
-│   │   └── expo-sdk-sync.yml         # Synchronisation planifiée des dépendances Expo (ADR-012)
-│   └── plans/                    # Plans d'Action historiques (AP-002 à AP-006), référencés par les ADR 002/003/015
+│   └── workflows/
+│       ├── ci.yml                    # CI complet (lint, test, build, Sonar) — main/develop
+│       ├── quick-check.yml           # CI allégé (lint, test) — autres branches
+│       └── expo-sdk-sync.yml         # Synchronisation planifiée des dépendances Expo (ADR-012)
 ├── app.json / app.config.ts          # Configuration Expo
 ├── eas.json                          # Configuration profils EAS Build
 ├── tsconfig.json                     # Configuration TypeScript (strict mode)

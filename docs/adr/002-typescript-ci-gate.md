@@ -43,5 +43,5 @@ Nous conservons `npx tsc --noEmit` en contrôle **strict et bloquant** en CI.
 ## Références
 
 - Pipeline CI : [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml)
-- Règles QA : [`.github/instructions/qa.instructions.md`](../../.github/instructions/qa.instructions.md)
-- Plan AP-002 : [`.github/plans/002_typescript_ci_remediation.plan.md`](../../.github/plans/002_typescript_ci_remediation.plan.md)
+- Règles QA : [`.claude/skills/conventions-qa/SKILL.md`](../../.claude/skills/conventions-qa/SKILL.md)
+- Plan AP-002 : [`docs/plans/005_typescript-ci-remediation.plan.md`](../plans/005_typescript-ci-remediation.plan.md)

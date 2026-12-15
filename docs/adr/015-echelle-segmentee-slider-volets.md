@@ -115,6 +115,6 @@ Détail :
 ## Références
 
 - Issue : #330
-- Plan d'Action : [`.github/plans/006_echelle_segmentee_slider_volets.plan.md`](../../.github/plans/006_echelle_segmentee_slider_volets.plan.md) (AP-006)
+- Plan d'Action : [`docs/plans/009_echelle-segmentee-slider-volets.plan.md`](../plans/009_echelle-segmentee-slider-volets.plan.md) (AP-006)
 - `app/enums/Colors.ts` (`PROFILE`, `PROFILES_ENV`)
 - [docs/ARCHITECTURE.md](../ARCHITECTURE.md)

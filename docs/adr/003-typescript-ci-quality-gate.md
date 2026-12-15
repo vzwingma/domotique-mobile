@@ -67,11 +67,11 @@ npx tsc --noEmit
 ## Mise en œuvre et suivi
 
 - Workflow CI : `../../.github/workflows/ci.yml` (job `Lint & Type Check`, étape `Run TypeScript check`).
-- Plan d'action : `../../.github/plans/002_typescript_ci_remediation.plan.md`.
-- Reporting : `../../.github/plans/002_reports/PHASE_3_COMPLETION_REPORT.md` et `../../.github/plans/002_reports/PHASE_4_COMPLETION_REPORT.md`.
+- Plan d'action : `../plans/005_typescript-ci-remediation.plan.md`.
+- Reporting : `../plans/005_reports/PHASE_3_COMPLETION_REPORT.md` et `../plans/005_reports/PHASE_4_COMPLETION_REPORT.md`.
 
 ## Références
 
-- [Plan AP-002](../../.github/plans/002_typescript_ci_remediation.plan.md)
-- [Rapport Phase 3 AP-002](../../.github/plans/002_reports/PHASE_3_COMPLETION_REPORT.md)
-- [Rapport Phase 4 AP-002](../../.github/plans/002_reports/PHASE_4_COMPLETION_REPORT.md)
+- [Plan AP-002](../plans/005_typescript-ci-remediation.plan.md)
+- [Rapport Phase 3 AP-002](../plans/005_reports/PHASE_3_COMPLETION_REPORT.md)
+- [Rapport Phase 4 AP-002](../plans/005_reports/PHASE_4_COMPLETION_REPORT.md)
