@@ -230,15 +230,8 @@ domoticz-mobile/
 │   ├── workflows/
 │   │   ├── ci.yml                    # CI complet (lint, test, build, Sonar) — main/develop
 │   │   ├── quick-check.yml           # CI allégé (lint, test) — autres branches
-│   │   └── build-on-all.yml          # Neutralisé (workflow_dispatch uniquement, cf. ADR-008)
-│   ├── agents/
-│   ├── instructions/
-│   ├── modernize/
-│   ├── plans/
-│   ├── prompts/
-│   ├── skills/
-│   ├── PLANS.md
-│   └── copilot-instructions.md
+│   │   └── expo-sdk-sync.yml         # Synchronisation planifiée des dépendances Expo (ADR-012)
+│   └── plans/                    # Plans d'Action historiques (AP-002 à AP-006), référencés par les ADR 002/003/015
 ├── app.json / app.config.ts          # Configuration Expo
 ├── eas.json                          # Configuration profils EAS Build
 ├── tsconfig.json                     # Configuration TypeScript (strict mode)
@@ -741,7 +734,7 @@ Trois workflows GitHub Actions dans `.github/workflows/` (voir [ADR-008](./adr/0
 |---|---|---|
 | `ci.yml` | `push`/`pull_request` sur `main`, `develop` + `workflow_dispatch` | Pipeline complet : `lint` → `test` → `build` → `sonarqube-scan` → `integration-check` |
 | `quick-check.yml` | `push`/`pull_request` sur les autres branches + `workflow_dispatch` | Pipeline allégé : lint + test uniquement, feedback rapide sur branches de travail |
-| `build-on-all.yml` | `workflow_dispatch` uniquement | **Neutralisé** — plus aucun déclenchement automatique ; conservé pour usage manuel ponctuel, en-tête documentant la dépréciation |
+| `expo-sdk-sync.yml` | planifié (cron) + `workflow_dispatch` | Synchronise les dépendances sur la version Expo SDK (`expo install --fix`), voir [ADR-012](./adr/012-synchronisation-automatique-dependances-expo.md) |
 
 Les ensembles de branches de `ci.yml` et `quick-check.yml` sont strictement disjoints : une seule exécution CI complète possible par push/PR (pas de double déclenchement).
 

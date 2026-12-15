@@ -1,6 +1,6 @@
 # ADR 009 — Seuil de couverture en CI : blocage réel vs délégation SonarCloud
 
-- **Statut** : Proposé (en attente de validation Gate#0)
+- **Statut** : Acceptée (Option B appliquée dans `.github/workflows/ci.yml`)
 - **Date** : 2026-07-07
 - **Décideurs** : Équipe domoticz-mobile
 - **Portée** : `.github/workflows/ci.yml` (étape "Check coverage threshold"), `sonar-project.properties`

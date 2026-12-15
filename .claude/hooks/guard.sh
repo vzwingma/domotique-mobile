@@ -4,8 +4,7 @@
 # Deterministic enforcement of CLAUDE.md "Règles absolues", complementing permissions.deny
 # (which does not catch `sh -c '...'`, `/bin/rm`, `git -C . reset --hard`, SQL in any command):
 #   - Bash | PowerShell          : destructive commands (deletion, irreversible git, destructive SQL)
-#                                  + commands that mention a .copilotignore path
-#   - Edit | Write | NotebookEdit: .copilotignore paths + role boundaries (role-boundaries.conf,
+#   - Edit | Write | NotebookEdit: role boundaries (role-boundaries.conf,
 #                                  keyed on the agent_type field of the hook input)
 # Blocks with exit code 2 (reason on stderr). Pure bash builtins, no subprocess and no command
 # substitution (forks are slow on Git Bash); portable (bash >= 3.2).
@@ -39,37 +38,6 @@ json_field cwd;        norm_path "$REPLY"; cwd=$REPLY
 norm_path "${CLAUDE_PROJECT_DIR:-$cwd}";  base=$REPLY
 if [[ -z $base ]]; then norm_path "$PWD"; base=$REPLY; fi
 hooks_dir="$base/.claude/hooks"
-
-# ── .copilotignore patterns (gitignore approximation, negation unsupported) ──
-ignore_patterns=()
-if [[ -f "$base/.copilotignore" ]]; then
-    while IFS= read -r line || [[ -n $line ]]; do
-        line=${line%$'\r'}
-        line=${line#"${line%%[![:space:]]*}"}
-        line=${line%"${line##*[![:space:]]}"}
-        [[ -z $line || $line == \#* || $line == \!* ]] && continue
-        ignore_patterns+=("$line")
-    done < "$base/.copilotignore"
-fi
-
-path_is_ignored() {
-    # $1 = path relative to project root. Caller sets nocasematch.
-    local rel=$1 pat anchored
-    for pat in "${ignore_patterns[@]}"; do
-        anchored=0
-        if [[ $pat == /* ]]; then anchored=1; pat=${pat#/}; fi
-        pat=${pat//\*\*/*}
-        if [[ $pat == */ ]]; then
-            pat=${pat%/}
-            [[ $rel == $pat/* ]] && return 0
-            [[ $anchored == 0 && $rel == */$pat/* ]] && return 0
-        else
-            [[ $rel == $pat || $rel == $pat/* ]] && return 0
-            [[ $anchored == 0 && $pat != */* && ( $rel == */$pat || $rel == */$pat/* ) ]] && return 0
-        fi
-    done
-    return 1
-}
 
 relative_to_project() {
     # REPLY = path relative to cwd or project root; empty when outside both.
@@ -108,17 +76,6 @@ check_command() {
     re='git[[:space:]]+([^;&|]*[[:space:]])?restore[[:space:]]'
     if [[ $c =~ $re && $c != *--staged* ]]; then block "git restore (abandon de modifications non commitées)"; fi
 
-    norm_path "$c"; c="$REPLY "       # backslash paths (PowerShell, JSON-escaped) -> forward slashes
-    shopt -s nocasematch
-    for lit in "${ignore_patterns[@]}"; do
-        [[ $lit == *[\*\?\[]* ]] && continue
-        lit=${lit#/}
-        [[ -z $lit ]] && continue
-        if [[ $c == *[[:space:]\"\'=/]"$lit"* ]]; then
-            shopt -u nocasematch; block "accès à un chemin listé dans .copilotignore ($lit)"
-        fi
-    done
-    shopt -u nocasematch
 }
 
 # ── File writes ───────────────────────────────────────────────────────────────
@@ -155,9 +112,6 @@ case "$tool" in
         norm_path "$REPLY"
         relative_to_project "$REPLY"; rel=$REPLY
         if [[ -n $rel ]]; then
-            shopt -s nocasematch
-            if path_is_ignored "$rel"; then shopt -u nocasematch; block "écriture d'un fichier listé dans .copilotignore ($rel)"; fi
-            shopt -u nocasematch
             check_role "$agent" "$rel"
         fi
         ;;
