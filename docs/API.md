@@ -606,11 +606,11 @@ console.log(`[${uuid}] Response:`, data);
 
 ### Timeouts
 
-Le client applique un timeout de 15 secondes :
+Le client applique un timeout de 180 secondes :
 
 ```typescript
 const controller = new AbortController();
-setTimeout(() => controller.abort(), 15000);
+setTimeout(() => controller.abort(), 180000);
 
 const response = await fetch(url, {
   signal: controller.signal

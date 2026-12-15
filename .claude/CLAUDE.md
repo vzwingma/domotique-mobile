@@ -75,7 +75,7 @@ Les conventions détaillées vivent dans ces fichiers de rôle ; ce fichier ne g
 
 **domoticz-mobile** — app mobile React Native/Expo pilotant équipements domotiques via serveur [Domoticz](https://www.domoticz.com/). Cible Android + Web. UI français.
 
-**Stack** : Expo SDK ~56.0.23 · React 19.2.3 · React Native 0.85.3 · TypeScript strict · expo-router ~56.2.21 · expo-screen-orientation ~56.0.5 · Jest 29 (preset `react-native`) · ESLint 9.39.1 (flat config)
+**Stack** : Expo SDK ~56.0.24 · React 19.2.3 · React Native 0.85.3 · TypeScript ~6.0.3 strict · expo-router ~56.2.22 · expo-screen-orientation ~56.0.5 · Jest 29 (preset `react-native`) · ESLint 9.39.1 (flat config)
 
 ---
 
@@ -107,6 +107,8 @@ app/
   services/        # ClientHTTP.service.ts, DataUtils, DomoticzContextProvider
   models/          # Classes TS immuables (Device, Light, Blind, Thermostat...)
   enums/           # APIconstants, Colors, DomoticzEnum, TabsEnums
+components/        # UI partagée (AppHeader, ConnectionBadge, Icon*, ThemedText…)
+hooks/             # use*.ts (useTabletLayout, useResponsiveColumns, AndroidToast…)
 ```
 
 Détails complets : `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/TESTING.md`.
@@ -115,11 +117,13 @@ Détails complets : `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/TESTING.md`.
 
 ## Conventions transverses
 
-- Nommage : `*.component.tsx`, `*.controller.tsx`, `*.service.ts`, `*.model.ts`, `*.enum.ts`
+- Nommage : `*.component.tsx`, `*.controller.tsx`, `*.service.ts`, `*.model.ts`, `*.enum.ts` ; écrans `app/(tabs)/*.tab(s).tsx` ; hooks `use*.ts` ; tests `__tests__/*.test.ts(x)`
 - Modèles = classes TS `readonly`, pas interfaces
 - État global via `useContext(DomoticzContext)` — jamais prop drilling
 - Labels métier UI FR : "Allumé/Éteint", "Ouvert/Fermé", "Déconnecté", "Mixte" — jamais "On/Off"
 - Thème sombre uniquement
+- Logs via `Logger` (jamais `console.*`, ESLint `no-console`) ; erreurs via `handleError()` ; réseau via `callDomoticz()` uniquement ; alias `@/` = racine
+- Mocks natifs/globaux de test centralisés dans `jest.setup.ts`
 - Responsive : téléphone (< 600dp) = référence, ne jamais modifier son rendu ; tablette (plus petit côté ≥ 600dp) verrouillée paysage, onglets Lumières+Volets / Températures+Maison fusionnés sur 2 colonnes (`hooks/useTabletLayout.ts`, `app/services/TabGroups.service.ts`) — ADR-013/014, `docs/ARCHITECTURE.md` § Responsive
 
 ---
@@ -158,7 +162,7 @@ Aucun des deux accessible → le dire. Jamais annoncer vérification non exécut
 
 ---
 
-## Règle obligatoire MAINa — Plan + ADR
+## Compaction en session de Plan d'Action
 
 Lors d'un `/compact` (ou compaction automatique) en session de Plan d'Action, conserver en ≤ 200 mots :
 plan courant (numéro, titre, statut), phase active + tâches restantes + agent, décisions validées (gates),

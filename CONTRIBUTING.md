@@ -22,7 +22,7 @@ Merci de contribuer à **domoticz-mobile** ! Ce guide vous aide à comprendre le
 Avant de commencer, assurez-vous d'avoir :
 
 - **Git** ([guide](https://git-scm.com/))
-- **Node.js** 21 ou supérieur ([télécharger](https://nodejs.org/))
+- **Node.js** 24 ou supérieur ([télécharger](https://nodejs.org/))
 - **npm** 6 ou supérieur (inclus avec Node.js)
 - **Expo CLI** via `npx expo`
 
@@ -30,9 +30,9 @@ Vérifier les versions :
 
 ```bash
 git --version      # git version 2.x+
-node --version     # v21.0.0+
+node --version     # v24.0.0+
 npm --version      # v6.0.0+
-npx expo --version # 55.x+
+npx expo --version # 56.x+
 ```
 
 ---
@@ -570,7 +570,7 @@ Qu'est-ce qui se passe vraiment ?
 3. ...
 
 ## Environnement
-- Node.js version: 21.x
+- Node.js version: 24.x
 - npm version: 6.x
 - Plateforme: Android / Web / etc.
 

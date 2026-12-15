@@ -104,7 +104,7 @@
    - Ajoute Basic Auth
    - Ajoute un traceId (`generateTraceId()` — `ErrorHandler.service.ts`)
    - Envoie la requête au serveur Domoticz
-   - Applique un timeout (15s) et le mode **single-flight** pour éviter les requêtes identiques en parallèle
+   - Applique un timeout (180s) et le mode **single-flight** pour éviter les requêtes identiques en parallèle
 5. **Réponse** :
    - Réponse validée par `Validator.service.ts` (`validateDomoticzResponse`, `validateRawDevice`, etc.)
    - Controller met à jour le Context (`setDomoticzDevicesData`, etc.)
@@ -342,7 +342,7 @@ Les **services** contiennent la logique métier réutilisable :
 // app/services/ClientHTTP.service.ts
 export default async function callDomoticz(path: SERVICES_URL, params?: KeyValueParams[]): Promise<any> {
   const traceId = generateTraceId();
-  // Basic Auth, timeout 15s, single-flight, gestion erreurs via ErrorHandler.service.ts
+  // Basic Auth, timeout 180s, single-flight, gestion erreurs via ErrorHandler.service.ts
 }
 
 // app/services/DataUtils.service.ts
@@ -525,7 +525,7 @@ Chaque colonne calcule sa grille sur sa demi-largeur : `getMergedColumnWidth(lar
 - HTTP : `callDomoticz()` effectue toujours un appel réseau direct — pas de cache TTL global côté client (voir [ADR 004](./adr/004-suppression-cache-http-et-rafraichissement-appstate.md) et [ADR 005](./adr/005-orchestration-refresh-unifiee-sans-cache-ttl-persistant.md)).
 - Orchestration centralisée via `refreshDomoticzData()` (`RefreshOrchestrator.service.ts`) : un seul `GET_DEVICES` partagé (devices/thermostats/parameters) + `GET_TEMPS` en parallèle.
 - Anti-burst UI : rafraîchissement au changement d'onglet et au retour foreground, protégé par un cooldown de 5 secondes (`REFRESH_COOLDOWN_MS`) dans `app/(tabs)/_layout.tsx`.
-- Robustesse réseau distante : timeout explicite 15s + coalescence single-flight des requêtes identiques en vol.
+- Robustesse réseau distante : timeout explicite 180s + coalescence single-flight des requêtes identiques en vol.
 
 ### RefreshOrchestrator.service.ts
 

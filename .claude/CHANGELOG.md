@@ -5,6 +5,15 @@
 
 ---
 
+## Update-harness — 2026-12-15
+
+- `conventions-{orchestrator,architect,dev,qa,doc}` : placeholders remplis depuis le code réel (stack, commandes, mocks, couches, doc).
+- Retrait des blocs `copilot-only`, marqueurs `claude-only`, section « Cible Copilot » et références `.copilotignore` (CLAUDE.md, agents, README, skills). Cible = Claude Code uniquement.
+- `CLAUDE.md` : versions (Expo ~56.0.24, router ~56.2.22, TS ~6.0.3), arbo `components/` + `hooks/`, conventions Logger/handleError/callDomoticz, titre dupliqué renommé.
+- Docs : timeout HTTP 180 s (ARCHITECTURE, API), prérequis Node 24 / Expo 56 (CONTRIBUTING). Aucune version d'agent modifiée.
+
+---
+
 ## Audit des prompts — 2026-12-14 (skills)
 
 - `conventions-orchestrator` : suppression de l'exception « tâche triviale » (contredisait la frontière de rôle de MAINa).
