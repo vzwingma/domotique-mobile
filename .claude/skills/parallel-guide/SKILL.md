@@ -27,16 +27,11 @@ user-invocable: false
 
 ## Comment
 
-<!-- claude-only -->
 - **Plusieurs sous-agents en parallèle** : émettre plusieurs appels `Agent` dans **un même message**.
 - **Éditions concurrentes** : même checkout, fichiers disjoints uniquement ; fichier commun → séquentiel.
   Après le lot, ⚫ MAINa relance build et tests avant le gate.
 - **Worktree** (`isolation: "worktree"`) : seulement à la demande du 👤, qui fait la fusion.
 - **Tâches longues** : sous-agents en arrière-plan (notification à la fin) ; ne pas faire de polling.
-<!-- /claude-only -->
-<!-- copilot-only
-- Utiliser `/fleet` pour dispatcher plusieurs sous-agents simultanément.
--->
 
 Signaler explicitement dans le plan ou la délégation :
 

@@ -19,4 +19,4 @@ Règle applique **tous agents + Claude**, sans exception ni dérogation. Inclusi
 
 En cas de doute sur la portée d'une opération, **demander confirmation au 👤 Développeur humain** avant d'agir.
 
-> ⚠️ Règle **non-négociable**, prévaut sur toute autre instruction. Voir aussi le skill `copilotignore` (accès aux fichiers interdits).
+> ⚠️ Règle **non-négociable**, prévaut sur toute autre instruction.

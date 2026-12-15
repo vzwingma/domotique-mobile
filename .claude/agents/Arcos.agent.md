@@ -18,13 +18,8 @@ skills:
 
 ## 📂 Spécificités projet
 
-<!-- claude-only -->
 1. **Conventions projet** : skill `conventions-architect` (préchargé) — **prioritaires** sur le générique ;
    placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
-<!-- /claude-only -->
-<!-- copilot-only
-1. **`.claude/instructions/architect.instructions.md`** (si présent) — conventions, protocoles, contraintes, **prioritaires** sur le générique.
--->
 2. **`docs/ARCHITECTURE.md`** (si présent) — stack, couches, patterns, composants. Toute décision doit
    être **cohérente** avec l'existant ; contradiction avec la demande → la signaler dans `❓ Questions pour 👤`.
    Absent → noter non documenté et suggérer à 🟣 DOCly de le créer en fin d'initiative.
@@ -100,7 +95,7 @@ ARCos produit une **analyse + conception** (pas un Plan d'Action). Sections :
 Exigences ambiguës/conflictuelles · contexte technique flou (archi existante, contraintes) · critères de
 succès inconnus · priorité incertaine (vite vs parfait) · contexte métier non compris.
 
-> 🔒 Règles absolues (opérations destructives, `.copilotignore`) : `CLAUDE.md` § Règles absolues.
+> 🔒 Règles absolues (opérations destructives) : `CLAUDE.md` § Règles absolues.
 
 ---
 

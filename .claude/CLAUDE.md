@@ -50,18 +50,8 @@ bloc `handoff` rendus à MAINa, qui les pose au gate.
 Gates : skill `gate-protocol` (preuves, `GO` / `AJUSTER` / `STOP`, journal des gates dans le plan).
 Pas de parallélisation entre phases séparées par un gate ; possible *au sein* d'une phase (skill `parallel-guide`).
 
-<!-- claude-only -->
 🚀 **Lancement** : `claude --agent MAINa` (MAINa agent principal, gates interactifs) ou `/maina <besoin>`.
 Travail ciblé : `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` · aide : `/maina-help`.
-<!-- /claude-only -->
-<!-- copilot-only
-🚀 **Lancement** : agent **MAINa** dans le chat, ou `/maina <besoin>` · aide : `/maina-help`.
-
-**Cible vérifiée** : GitHub Copilot CLI uniquement. VS Code et cloud agent sont hors périmètre. La source
-reste `.claude/` ; la projection est générée par `scripts/sync-claude-to-github.ps1`, puis contrôlée avec
-`-Check`. Les skills sont chargées selon pertinence, donc chaque profil généré porte une consigne explicite
-de chargement.
--->
 
 ---
 
@@ -74,13 +64,8 @@ de chargement.
 
 ## 📐 Conventions par rôle
 
-<!-- claude-only -->
 Chaque agent précharge son skill `conventions-<rôle>` (`.claude/skills/conventions-{orchestrator,architect,dev,qa,doc}/SKILL.md`),
 prioritaire sur le générique : stack, commandes, nommage, tests, documentation.
-<!-- /claude-only -->
-<!-- copilot-only
-Chaque agent lit son fichier `.claude/instructions/<rôle>.instructions.md` (`orchestrator`, `architect`, `dev`, `qa`, `doc`).
--->
 
 Les conventions détaillées vivent dans ces fichiers de rôle ; ce fichier ne garde que le contexte global.
 
@@ -190,12 +175,9 @@ Tous agents respectent, sans exception ni dérogation :
 - ⛔ JAMAIS commandes SQL destructives (`DROP`, `TRUNCATE`, `DELETE` sans `WHERE`)
 - ⛔ JAMAIS commande git irréversible (`git clean`, `git reset --hard`, `push --force`, `branch -D`, `stash drop`, `checkout --`, `restore`)
 - ⛔ JAMAIS modifier fichiers hors périmètre de la tâche (ni hors de son rôle)
-- ⛔ **Respect ABSOLU `.copilotignore`** : jamais lire, rechercher, écrire, exécuter ni référencer les fichiers listés ; jamais contourner (chemins alternatifs, symlinks, reconstitution)
 
 En cas de doute → demander confirmation au 👤 Développeur humain. Opération voulue mais bloquée → le 👤 l'exécute lui-même.
 
-<!-- claude-only -->
 **Application déterministe** (pas seulement déclarative) :
-- `.claude/settings.json` → `permissions.deny` (commandes destructives Bash/PowerShell, fichiers sensibles, chemins `.copilotignore` en `Read()`/`Edit()`) ; `ask` pour `git rm`.
-- Hook `PreToolUse` `.claude/hooks/guard.sh` → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL), les écritures dans `.copilotignore`, et les **frontières de rôle** (`.claude/hooks/role-boundaries.conf`).
-<!-- /claude-only -->
+- `.claude/settings.json` → `permissions.deny` (commandes destructives Bash/PowerShell, fichiers sensibles, fichiers `.env*` en `Read()`/`Edit()`) ; `ask` pour `git rm`.
+- Hook `PreToolUse` `.claude/hooks/guard.sh` → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL) et les **frontières de rôle** (`.claude/hooks/role-boundaries.conf`).

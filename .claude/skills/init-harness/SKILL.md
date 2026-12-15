@@ -44,7 +44,6 @@ Sources utiles : `README.md`, manifestes de dépendances, config lint/format, CI
 
 ## 4. Remplir les conventions par rôle
 
-<!-- claude-only -->
 Remplir les placeholders des skills de conventions (un par rôle), préchargés par chaque agent :
 
 | Skill | Agent | Valeurs clés |
@@ -57,35 +56,23 @@ Remplir les placeholders des skills de conventions (un par rôle), préchargés 
 
 Remplacer aussi `[NOM_DU_PROJET]` dans le `description` du frontmatter. Retirer la mention « Template »
 une fois tous les placeholders remplis.
-<!-- /claude-only -->
-<!-- copilot-only
-Créer les fichiers d'instructions par rôle depuis les templates `.github/instructions/*.instructions.template.md` :
-`orchestrator`, `architect`, `dev`, `qa`, `doc` → `.github/instructions/<rôle>.instructions.md` (sans `.template`),
-puis remplir leurs placeholders avec les valeurs de l'étape 2.
-
-La cible documentée est GitHub Copilot CLI uniquement ; VS Code et cloud agent sont hors périmètre. Les
-skills CLI sont chargées selon pertinence, sans sélection déterministe par rôle. Les profils générés
-portent donc une consigne explicite de chargement.
--->
 
 Valeur non déterminable depuis le code → conserver le placeholder et le signaler.
 
-<!-- claude-only -->
 ## 5. Garde-fous déterministes
 
 Prérequis : `.claude/hooks/` (`guard.sh`, `role-boundaries.conf`) et `.claude/settings.template.json` copiés.
 
 1. **Settings** : fusionner `.claude/settings.template.json` dans `.claude/settings.json` (créer si absent ;
    si présent, **ajouter** les entrées `permissions.deny` / `ask` et le hook `PreToolUse` sans retirer l'existant).
-2. **`.copilotignore`** : pour chaque motif, ajouter `Read(./<motif>)` et `Edit(./<motif>)` dans
-   `permissions.deny` (dossier `dist/` → `Read(./dist/**)`). Le hook `guard.sh` lit aussi ce fichier.
+2. **Fichiers sensibles** : pour chaque motif à protéger, ajouter `Read(./<motif>)` et `Edit(./<motif>)` dans
+   `permissions.deny` (dossier `dist/` → `Read(./dist/**)`).
 3. **Frontières de rôle** : adapter `.claude/hooks/role-boundaries.conf` aux conventions réelles
    (motifs des fichiers de test, dossier de documentation).
 4. **Fins de ligne** : ajouter `*.sh text eol=lf` à `.gitattributes` (bash refuse les CRLF).
 5. Prérequis : bash (Git Bash sous Windows). Le signaler si absent : seules les règles `deny` s'appliquent alors.
 6. Vérifier `.claude/settings.json` : JSON valide, hook pointant sur `${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.sh`.
    Les settings s'appliquent au **prochain démarrage** de session.
-<!-- /claude-only -->
 
 ## 6. Documentation de base
 
@@ -104,13 +91,7 @@ points à valider par 👤.
 - [ ] Conventions des 5 rôles remplies (placeholders restants listés)
 - [ ] Commandes build/lint/test réelles renseignées
 - [ ] `docs/ARCHITECTURE.md` et `docs/adr/` présents
-<!-- claude-only -->
-- [ ] `.claude/settings.json` fusionné (deny/ask + hook), motifs `.copilotignore` convertis, `role-boundaries.conf` adapté
-<!-- /claude-only -->
+- [ ] `.claude/settings.json` fusionné (deny/ask + hook), fichiers sensibles ajoutés en deny, `role-boundaries.conf` adapté
 - [ ] Aucune référence à un fichier inexistant
 - [ ] Langue française pour le texte narratif
 
-<!-- copilot-only
-Après toute modification de la source `.claude/`, régénérer la projection avec
-`scripts/sync-claude-to-github.ps1`, puis contrôler avec `-Check` et `scripts/check-harness.ps1`.
--->

@@ -1,43 +1,37 @@
 ---
 name: conventions-architect
-description: "Conventions architecturales du projet [NOM_DU_PROJET] pour 🟠 ARCos : couches, état, accès réseau, routage, bibliothèques autorisées, intégrations externes. Prioritaire sur le générique."
+description: "Conventions architecturales du projet domoticz-mobile pour 🟠 ARCos : couches, état, accès réseau, routage, bibliothèques autorisées, intégrations externes. Prioritaire sur le générique."
 user-invocable: false
 ---
 
-# Conventions projet — [NOM_DU_PROJET] (architecture)
+# Conventions projet — domoticz-mobile (architecture)
 
-> **Template** — placeholders `[...]` à remplir via skill `init-harness`. Tant qu'un placeholder subsiste,
-> appliquer le comportement générique de l'agent pour la valeur concernée.
-> Projet : `[NOM_DU_PROJET]` — [DESCRIPTION_COURTE_DU_PROJET].
+> Projet : `domoticz-mobile` — app mobile React Native/Expo (Android + Web) pilotant un serveur Domoticz.
 
 ## Document d'architecture
 
-Lire `docs/ARCHITECTURE.md` (si présent) : stack, couches, composants clés. Toute proposition doit rester
-cohérente avec l'existant. Absent → le signaler et suggérer à 🟣 DOCly de le créer en fin d'initiative.
+Lire `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/TESTING.md` et les ADR `docs/adr/` (001–015). Toute proposition doit rester cohérente avec l'existant ; divergence constatée → la signaler.
 
 ## Conventions architecturales
 
-- **Couches** : `[COUCHE_PRÉSENTATION]` → `[COUCHE_MÉTIER]` → `[COUCHE_ACCÈS_DONNÉES]` → `[COUCHE_UTILITAIRES]`.
-- **État partagé** : uniquement via `[MÉCANISME_ÉTAT_PARTAGÉ]` ; pas de nouveau conteneur d'état global
-  sans décision explicite.
-- **Accès réseau / données** : toujours via `[SERVICE_ACCÈS]` ; pas d'appel direct depuis la présentation.
-- **Routage / points d'entrée** : `[STRATÉGIE_ROUTAGE]`, déclarés dans `[FICHIER_ROUTES]`.
-- **Bibliothèques autorisées** : `[BIBLIOTHÈQUES_AUTORISÉES]` ; toute nouvelle dépendance structurante =
-  décision d'architecture (ADR).
+- **Couches** : UI (écrans `app/(tabs)/` + `app/components/`, `components/`) → Controllers (`app/controllers/`) → Services (`app/services/`, dont `ClientHTTP`) → Utilitaires (`DataUtils`, `Validator`, `Logger`, `ErrorHandler`). Modèles : `app/models/` ; enums : `app/enums/` ; hooks : `hooks/`.
+- **État partagé** : uniquement via `DomoticzContextProvider` / `useContext(DomoticzContext)` ; pas de nouveau conteneur d'état global sans décision (ADR).
+- **Accès réseau** : toujours via `callDomoticz()` (`ClientHTTP.service.ts`) ; jamais d'appel `fetch` depuis l'UI ou un controller. Pas de cache HTTP (ADR-004) ; rafraîchissement orchestré par `RefreshOrchestrator.service.ts` (ADR-005).
+- **Routage** : expo-router par fichiers ; onglets déclarés dans `app/(tabs)/_layout.tsx` (Favoris, Lumières, Volets, Températures, Maison).
+- **Responsive** : téléphone = référence inchangée ; tablette (≥ 600dp) paysage, onglets fusionnés (ADR-013/014).
+- **Bibliothèques** : celles de `package.json` ; toute nouvelle dépendance structurante ou native = ADR (impact rebuild APK/dev-client, `docs/DEPLOIEMENT.md`) et gate `validate:expo`.
 
 ## Décisions d'architecture (ADR)
 
-- Fichier `docs/adr/NNN-titre-court.md` pour chaque décision majeure : nouveau framework ou dépendance
-  structurante, changement de pattern, décision de sécurité, choix de structure.
-- ARCos prépare le contenu ; 🟣 DOCly rédige le fichier (skill `adr-writing`).
+- Fichier `docs/adr/NNN-titre-court.md` pour chaque décision majeure : nouvelle dépendance structurante, changement de pattern, décision de sécurité/CI/déploiement.
+- ARCos prépare le contenu ; 🟣 DOCly rédige le fichier (skill `adr-writing`) ; modèle : `docs/adr/ADR-TEMPLATE.md`.
 
 ## Intégrations externes
 
-- [SYSTÈME_EXTERNE, ex. API back-end, service tiers] : contrat (URL, paramètres, codes retour) défini avec
-  [RESPONSABLE_CONTRAT].
-- Configuration des URLs / clés : `[FICHIER_CONFIGURATION]` et variables d'environnement `[FICHIERS_ENV]`.
+- **Serveur Domoticz** : API JSON `json.htm?type=command&param=…` (`app/enums/APIconstants.ts`, `docs/API.md`), Basic Auth.
+- Configuration URL/auth : variables `DOMOTICZ_URL` / `EXPO_PUBLIC_DOMOTICZ_URL`, `DOMOTICZ_AUTH` ou `extra.domoticzAuth` (`app.config.js`, fichiers `.env*` — jamais lus ni commités).
+- **CI/qualité** : GitHub Actions + SonarCloud (`vzwingma_domotique-mobile`) ; **build/déploiement** : EAS (ADR-010/011).
 
 ## Handoff vers ⚫ MAINa
 
-ARCos ne crée ni tâches ni plan. Il livre : analyse comparative (≥ 2 options) + recommandation, puis
-découpage **candidat** (tâches logiques + dépendances + effort) comme entrée du Plan d'Action.
+ARCos ne crée ni tâches ni plan. Il livre : analyse comparative (≥ 2 options) + recommandation, puis découpage **candidat** (tâches logiques + dépendances + effort) comme entrée du Plan d'Action.

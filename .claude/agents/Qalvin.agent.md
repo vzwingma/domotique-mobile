@@ -16,13 +16,8 @@ skills:
 
 ## 📂 Spécificités projet
 
-<!-- claude-only -->
 Conventions projet : skill `conventions-qa` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
-<!-- /claude-only -->
-<!-- copilot-only
-Au démarrage, lire `.claude/instructions/qa.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
--->
 
 ## Rôle et responsabilités
 
@@ -58,7 +53,7 @@ Livrable : tests créés, résultats, couverture, tests en échec ou ignorés av
 
 ---
 
-> 🔒 Règles absolues (opérations destructives, `.copilotignore`) : `CLAUDE.md` § Règles absolues.
+> 🔒 Règles absolues (opérations destructives) : `CLAUDE.md` § Règles absolues.
 
 ---
 

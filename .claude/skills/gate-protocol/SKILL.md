@@ -19,14 +19,9 @@ user-invocable: false
 3. **Présenter** au 👤 en ≤ 15 lignes : livrable (chemins), preuves (commandes + résultats), écarts au plan,
    risques, questions `❓` remontées par les agents.
 4. **Demander la décision** :
-<!-- claude-only -->
    outil `AskUserQuestion` — question « Gate #N — <objet> : décision ? », options :
    `GO` (passer à <étape suivante>), `AJUSTER` (préciser les retours), `STOP` (arrêter l'initiative).
    Les questions `❓` des agents vont dans le même appel (≤ 4 questions).
-<!-- /claude-only -->
-<!-- copilot-only
-   demander explicitement « Gate #N — <objet> : GO / AJUSTER / STOP ? » et attendre la réponse 👤.
--->
 5. **Consigner** une ligne dans la section « 🚦 Journal des gates » du plan (date, objet, décision, notes).
 6. **Agir** :
    - `GO` → phase suivante (relais prévu dans le handoff) ;
@@ -49,15 +44,10 @@ user-invocable: false
 
 ## Revue automatique avant Gate #2
 
-<!-- claude-only -->
 1. Invoquer le skill `code-review` (niveau `medium`) sur le diff de la phase, puis `security-review`
    (skills intégrés à Claude Code, s'ils sont disponibles ; sinon le signaler au gate).
 2. Joindre au gate une synthèse : findings **bloquants** (bug, faille) / **non bloquants** (qualité).
 3. Finding bloquant → recommander `AJUSTER` (DEVon corrige) ; ne pas le masquer.
-<!-- /claude-only -->
-<!-- copilot-only
-Lancer une revue de code Copilot sur le diff de la phase si disponible et joindre la synthèse (findings bloquants / non bloquants).
--->
 
 ---
 

@@ -1,50 +1,46 @@
 ---
 name: conventions-qa
-description: "Conventions de test du projet [NOM_DU_PROJET] pour 🟢 QALvin : framework, commandes, emplacement des tests, mocks, seuil de couverture, cas à couvrir. Prioritaire sur le générique."
+description: "Conventions de test du projet domoticz-mobile pour 🟢 QALvin : framework, commandes, emplacement des tests, mocks, seuil de couverture, cas à couvrir. Prioritaire sur le générique."
 user-invocable: false
 ---
 
-# Conventions projet — [NOM_DU_PROJET] (tests)
+# Conventions projet — domoticz-mobile (tests)
 
-> **Template** — placeholders `[...]` à remplir via skill `init-harness`. Tant qu'un placeholder subsiste,
-> appliquer le comportement générique de l'agent pour la valeur concernée.
-> Projet : `[NOM_DU_PROJET]` — [DESCRIPTION_COURTE_DU_PROJET].
+> Projet : `domoticz-mobile` — app mobile React Native/Expo pilotant un serveur Domoticz.
 
 ## Stack de test
 
-- **[FRAMEWORK_TEST] [VERSION]** + [BIBLIOTHÈQUES_TEST, ex. utilitaires de rendu, assertions, mocks]
-- Fichiers de test : `[MOTIF_FICHIERS_TEST]`, [EMPLACEMENT, ex. co-localisés avec le fichier testé]
+- **Jest ^29.7** (preset `react-native`, `testEnvironment: node`) + `@testing-library/react-native` 13 + `react-test-renderer`
+- Fichiers de test : `*.test.ts` / `*.test.tsx` dans un dossier `__tests__/` voisin du code testé (`app/{services,controllers,models,components}/__tests__`, `app/(tabs)/__tests__`, `hooks/__tests__`, `components/__tests__`) ; snapshots dans `__snapshots__/`
+- Tests exclus de `tsconfig.json` (pas vérifiés par `npm run typecheck`)
 
 ## Commandes
 
 ```bash
-[COMMANDE_TEST]                       # tous les tests
-[COMMANDE_TEST_CI]                    # mode CI avec couverture
-[COMMANDE_TEST_FICHIER] [CHEMIN]      # un fichier
-[COMMANDE_TEST_NOM] "[NOM_DU_TEST]"   # un test par nom
+npm test -- --watchAll=false                          # tous les tests (jamais `npm test` seul : mode watch)
+npm test -- --watchAll=false --coverage               # mode CI avec couverture
+npm test -- --watchAll=false path/to/file.test.tsx    # un fichier
+npm test -- --watchAll=false -t "nom du test"         # un test par nom
 ```
 
-Rapport de couverture : `[CHEMIN_RAPPORT_COUVERTURE]` (lu par [OUTIL_QUALITÉ, ex. SonarQube]).
-**Seuil de couverture** : [SEUIL, défaut ≥ 80 %] sur le code modifié.
+Rapport de couverture : `coverage/lcov.info` (lu par SonarCloud).
+**Seuils cibles** : controllers 100 %, services ≥ 90 %, composants ≥ 70 %, modèles ≥ 85 % (ADR-009 ; ≥ 80 % minimum sur le code modifié).
 
 ## Mocks
 
-- Dépendances externes (réseau, stockage, horloge) : [MÉCANISME_MOCK]
-- État partagé injecté : [COMMENT_MOCKER_L_ÉTAT]
-
-<!-- Exemple illustratif (à remplacer par un test réel du projet) :
-```typescript
-test('affiche le libellé', () => { render(<MonComposant />); expect(screen.getByText('Libellé')).toBeInTheDocument(); });
-```
--->
+- Mocks globaux dans `jest.setup.ts` : `@react-native-async-storage/async-storage`, `@expo/vector-icons`, `expo-router`, `expo-constants`, `expo-screen-orientation` — ne pas les redéfinir sans raison.
+- Réseau : mocker `fetch` (voir `makeFetchResponse` dans `ClientHTTP.service.test.ts`) ; mocker `uuid` (`v7`) et `react-native-get-random-values` pour `ClientHTTP`.
+- État partagé : fournir un `DomoticzContext` de test / mocker `useContext` selon le test voisin.
+- Console : `jest.spyOn(console, …)` avec `/* eslint-disable no-console */` motivé en tête de fichier.
 
 ## Cas à couvrir systématiquement
 
 - **Nominal** : comportement correct avec données valides
-- **Vide / null** : données absentes ou partielles
-- **Erreurs** : [CODES_ERREUR_PERTINENTS, ex. 401/403, 404, 500] et comportement attendu
-- **Interactions** : actions utilisateur ou appels d'API selon le type de composant
-- **Régression** : fausser un mock ou une fixture côté test doit faire échouer au moins un test (jamais de modification du code de production)
+- **Vide / null** : données absentes ou partielles (`result` absent, listes vides)
+- **Erreurs** : HTTP 400/500, statut Domoticz `ERR`, réseau indisponible, timeout → `handleError` + toast, état vide
+- **Interactions** : actions utilisateur (allumer/éteindre, slider volets, thermostat), appels `callDomoticz`
+- **Responsive** : téléphone vs tablette (mock `useWindowDimensions`) quand pertinent
+- **Régression** : fausser un mock ou une fixture doit faire échouer au moins un test (jamais de modification du code de production)
 
 ## Ce que QALvin ne fait PAS
 

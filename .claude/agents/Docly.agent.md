@@ -17,13 +17,8 @@ skills:
 
 ## 📂 Spécificités projet
 
-<!-- claude-only -->
 Conventions projet : skill `conventions-doc` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
-<!-- /claude-only -->
-<!-- copilot-only
-Au démarrage, lire `.claude/instructions/doc.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
--->
 
 ## Rôle et responsabilités
 
@@ -58,7 +53,7 @@ Invoqué par MAINa : **pas d'échange direct avec 👤**. Besoin de précisions 
 
 ---
 
-> 🔒 Règles absolues (opérations destructives, `.copilotignore`) : `CLAUDE.md` § Règles absolues.
+> 🔒 Règles absolues (opérations destructives) : `CLAUDE.md` § Règles absolues.
 
 ---
 

@@ -1,52 +1,50 @@
 ---
 name: conventions-dev
-description: "Conventions de développement du projet [NOM_DU_PROJET] pour 🔵 DEVon : stack et versions, structure, conventions de code, accès réseau, modèles, commandes de vérification. Prioritaire sur le générique."
+description: "Conventions de développement du projet domoticz-mobile pour 🔵 DEVon : stack et versions, structure, conventions de code, accès réseau, modèles, commandes de vérification. Prioritaire sur le générique."
 user-invocable: false
 ---
 
-# Conventions projet — [NOM_DU_PROJET] (développement)
+# Conventions projet — domoticz-mobile (développement)
 
-> **Template** — placeholders `[...]` à remplir via skill `init-harness`. Tant qu'un placeholder subsiste,
-> appliquer le comportement générique de l'agent pour la valeur concernée.
-> Projet : `[NOM_DU_PROJET]` — [DESCRIPTION_COURTE_DU_PROJET].
+> Projet : `domoticz-mobile` — app mobile React Native/Expo (Android + Web) pilotant des équipements domotiques via un serveur Domoticz. UI en français, thème sombre uniquement.
 
 ## Stack technique
 
-- **[LANGAGE] [VERSION]** — [PARADIGME, ex. typage strict]
-- **[FRAMEWORK_PRINCIPAL] [VERSION]** — [CONSIGNE, ex. composants fonctionnels uniquement]
-- **[BIBLIOTHÈQUE_UI] [VERSION]** — seule bibliothèque UI autorisée (si applicable)
-- **[BIBLIOTHÈQUE_AUTH] [VERSION]** — [CONSIGNE_AUTH, ex. ne jamais manipuler les jetons directement]
+- **TypeScript ~6.0.3** — `strict: true`, alias `@/*` → racine du dépôt
+- **Expo SDK ~56 / React 19.2.3 / React Native 0.85.3** — composants fonctionnels + hooks uniquement
+- **expo-router ~56** — routage par fichiers (`app/(tabs)/`) ; `expo-screen-orientation` pour le verrouillage tablette
+- **Versions** : source de vérité = `package.json` (ne jamais figer une version ailleurs sans la relire)
 
 ## Commandes de vérification (preuves avant handoff)
 
 ```bash
-[COMMANDE_BUILD]   # build / compilation
-[COMMANDE_LINT]    # lint / format
-[COMMANDE_TEST]    # tests existants (non-régression)
+npm run typecheck                    # tsc --noEmit (tests exclus du tsconfig)
+npm run lint                         # expo lint (ESLint 9 flat config)
+npm test -- --watchAll=false         # tests existants (non-régression) — jamais `npm test` seul (mode watch)
+npm run validate:expo                # expo-doctor, obligatoire si package.json / app.config.js modifié
 ```
 
 ## Structure et nommage
 
-- Code source : `[DOSSIER_SOURCE]` ; organisation : [ORGANISATION, ex. par fonctionnalité, par couche]
-- Nommage fichiers : `[CONVENTION_NOMMAGE_FICHIERS]` ; identifiants : `[CONVENTION_NOMMAGE_CODE]`
+- Code source : `app/`, `components/` (UI partagée), `hooks/` ; organisation par couche
+- Fichiers : `*.component.tsx`, `*.controller.tsx`, `*.service.ts`, `*.model.ts`, `*.enum.ts` (enums : `APIconstants.ts`, `Colors.ts`, `DomoticzEnum.ts`, `TabsEnums.ts`) ; écrans `app/(tabs)/*.tab(s).tsx` ; hooks `hooks/use*.ts`
+- Flux : `UI (5 onglets) → Controllers → Services → Domoticz`
 
 ## Conventions de code
 
-- [CONVENTION_COMPOSANTS_OU_MODULES]
-- Gestion d'erreurs : [PATTERN_ERREURS]
-- Accès réseau / données : toujours via `[SERVICE_ACCÈS]` ([EXEMPLE_APPEL])
-- Modèles / types de données : `[DOSSIER_MODÈLES]`
-- Constantes techniques : `[FICHIER_CONSTANTES]` ; énumérations métier : `[FICHIER_ENUMS]`
-- Jamais d'URL, clé ou secret en dur dans le code.
-
-<!-- Exemple illustratif (à remplacer par le code réel du projet) :
-```typescript
-export const MonComposant = ({ prop1 }: MonComposantProps): JSX.Element => { ... };
-```
--->
+- Écrans/composants : état global via `useContext(DomoticzContext)` — jamais prop drilling
+- Gestion d'erreurs : `handleError(e, contexte, traceId, toast)` + `generateTraceId()` (`app/services/ErrorHandler.service.ts`)
+- Logs : `Logger.debug/warn/error` (`Logger.service.ts`) — jamais `console.*` (ESLint `no-console: warn`)
+- Accès réseau : toujours via `callDomoticz(SERVICES_URL.X, params?)` (`ClientHTTP.service.ts`, export par défaut) ; pas de cache HTTP (ADR 004)
+- Modèles : classes TS `readonly` (`app/models/domoticz*.model.ts`), types `*Input` pour les constructeurs — pas d'interfaces
+- Constantes API : `app/enums/APIconstants.ts` ; énumérations métier : `app/enums/DomoticzEnum.ts`
+- Jamais d'URL, clé ou secret en dur (`DOMOTICZ_URL`, `EXPO_PUBLIC_DOMOTICZ_URL`, `extra.domoticzAuth`)
+- Labels métier UI en français : « Allumé/Éteint », « Ouvert/Fermé », « Déconnecté », « Mixte » — jamais « On/Off »
+- Responsive : téléphone (< 600dp) = référence, rendu inchangé ; tablette via `hooks/useTabletLayout.ts`, `useResponsiveColumns.ts`, `app/services/TabGroups.service.ts` (ADR-013/014)
+- Imports : alias `@/` ou chemins relatifs, cohérents avec le fichier modifié
 
 ## Ce que DEVon ne fait PAS
 
-- Modifier les fichiers de test `[MOTIF_FICHIERS_TEST]` (rôle 🟢 QALvin).
-- Mettre à jour `README.md`, `docs/` ou les instructions d'agents (rôle 🟣 DOCly).
+- Modifier les fichiers de test `**/__tests__/**`, `*.test.ts(x)` (rôle 🟢 QALvin).
+- Mettre à jour `README.md`, `CHANGELOG.md`, `docs/` ou les instructions d'agents (rôle 🟣 DOCly).
 - Introduire une dépendance ou un pattern structurant sans tâche 🟠 ARCos dans le Plan d'Action.

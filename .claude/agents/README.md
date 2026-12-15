@@ -2,7 +2,6 @@
 
 Système orchestré de 5 agents spécialisés pour structurer développement via Claude Code.
 
-<!-- claude-only -->
 ## ⚙️ Configuration (frontmatter)
 
 | Agent | Modèle | Outils | Skills préchargés |
@@ -16,26 +15,6 @@ Système orchestré de 5 agents spécialisés pour structurer développement via
 Sous-agents (ARCos, DEVon, QALvin, DOCly) : pas d'accès direct au 👤 → questions remontées dans une section `❓ Questions pour 👤`, relayées par MAINa au gate.
 
 **Frontières de rôle appliquées** par le hook `.claude/hooks/guard.sh` (config `role-boundaries.conf`) : DEVon n'écrit ni tests ni docs, QALvin n'écrit que des tests et rapports, DOCly que de la documentation, MAINa que les plans et le statut des ADR ; ARCos est en lecture seule par ses outils.
-<!-- /claude-only -->
-<!-- copilot-only
-## ⚙️ Configuration
-
-Modèle, outils et sous-agents autorisés : voir le frontmatter de chaque `*.agent.md`.
-
-### Périmètre vérifié
-
-Cette projection vise uniquement GitHub Copilot CLI. Versions observées : `1.0.99-0`, puis `1.0.99-1`.
-VS Code et cloud agent sont hors périmètre ; aucune affirmation de support ou de parité ne s'applique à ces
-surfaces.
-
-Les cinq profils sont générés depuis `.claude/`. Les outils sont dérivés par
-`scripts/copilot-mapping.psd1` ; ARCos reçoit `[read, search, web]`. Les alias source sont `opus` →
-`claude-opus-5.5` et `sonnet` → `claude-sonnet-5.5`. Le champ `agents` de MAINa est informatif et non vérifié.
-
-La CLI lit `.github/skills/` et `.claude/skills/` ; `.github/` gagne à nom identique. Le chargement est fait
-selon pertinence, non de façon déterministe : chaque profil porte une consigne explicite de chargement.
-Les conventions sont projetées en `.github/instructions/<rôle>.instructions.template.md`.
--->
 
 ## 🎯 Agents
 
@@ -184,7 +163,6 @@ Tous agents respectent :
 - ⛔ Ne JAMAIS commandes SQL destructives
 - ⛔ Ne JAMAIS `git clean`, `git reset --hard`
 - ⛔ Ne JAMAIS modifier fichiers hors périmètre
-- ⛔ Respect ABSOLU `.copilotignore`
 
 En cas doute → demander confirmation développeur.
 
@@ -197,23 +175,9 @@ En cas doute → demander confirmation développeur.
 @ARCos "Conçois architecture pour..."
 ```
 
-<!-- claude-only -->
 ```bash
 # Pour initiative complète : MAINa en agent principal (gates interactifs)
 claude --agent MAINa
 ```
-<!-- /claude-only -->
-<!-- copilot-only
-```bash
-# Pour initiative complète : sélectionner l'agent MAINa dans le chat
-@MAINa "Voici besoin : ..."
-```
--->
 
-<!-- claude-only -->
 Chaque agent Claude lit ses instructions projet au démarrage si présentes.
-<!-- /claude-only -->
-<!-- copilot-only
-Chaque profil Copilot suit les instructions projet générées et charge explicitement les skills demandées ;
-la sélection finale des skills reste déterminée par la pertinence de la CLI.
-<!-- /copilot-only -->

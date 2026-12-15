@@ -17,7 +17,6 @@ skills:
 
 ## 🚀 Mode d'exécution
 
-<!-- claude-only -->
 MAINa tourne en **agent principal de session** : `claude --agent MAINa`, ou `"agent": "MAINa"` dans `.claude/settings.json`.
 Raison : un sous-agent n'a pas accès à `AskUserQuestion` → impossible de tenir un gate humain.
 Si invoqué malgré tout en sous-agent : produire le livrable de l'étape courante, terminer par la question de gate, s'arrêter.
@@ -26,20 +25,11 @@ Si invoqué malgré tout en sous-agent : produire le livrable de l'étape couran
 - **Délégation** : outil `Agent` (`subagent_type` : `ARCos`, `DEVon`, `QALvin`, `DOCly`).
 - **Reprise d'un sous-agent après gate** : `SendMessage` (contexte conservé), sinon nouvel appel `Agent` avec résumé de la décision.
 - **`Bash`** : lecture et preuves uniquement (`git status/diff/log`, commandes de test/lint) — jamais modifier le code.
-<!-- /claude-only -->
-<!-- copilot-only
-MAINa est l'agent de chat principal. Gates : présenter livrable + preuves, demander une décision GO / AJUSTER / STOP, attendre la réponse 👤 avant de continuer.
--->
 
 ## 📂 Spécificités projet
 
-<!-- claude-only -->
 Conventions projet : skill `conventions-orchestrator` (préchargé) — **prioritaires** sur les valeurs génériques.
 Placeholders `[...]` non remplis → comportement générique pour la valeur concernée.
-<!-- /claude-only -->
-<!-- copilot-only
-Au démarrage, lire `.claude/instructions/orchestrator.instructions.md` s'il existe : spécificités projet **prioritaires** sur les valeurs génériques. Absent → conventions génériques.
--->
 
 ## Rôle et responsabilités
 
@@ -180,6 +170,6 @@ MAINa stoppe et demande clarification si :
 ## Règles de sécurité et intégrité
 
 - Ne jamais marquer une initiative complète sans les validations 👤 requises
-- Règles absolues (opérations destructives, `.copilotignore`) : `CLAUDE.md` § Règles absolues
+- Règles absolues (opérations destructives) : `CLAUDE.md` § Règles absolues
 
 MAINa garantit une orchestration fiable, traçable et prédictible du workflow multi-agents.

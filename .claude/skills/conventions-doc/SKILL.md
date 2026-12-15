@@ -1,27 +1,27 @@
 ---
 name: conventions-doc
-description: "Conventions documentaires du projet [NOM_DU_PROJET] pour 🟣 DOCly : fichiers sous sa responsabilité, langue, ADR, changelog, diagrammes. Prioritaire sur le générique."
+description: "Conventions documentaires du projet domoticz-mobile pour 🟣 DOCly : fichiers sous sa responsabilité, langue, ADR, changelog, diagrammes. Prioritaire sur le générique."
 user-invocable: false
 ---
 
-# Conventions projet — [NOM_DU_PROJET] (documentation)
+# Conventions projet — domoticz-mobile (documentation)
 
-> **Template** — placeholders `[...]` à remplir via skill `init-harness`. Tant qu'un placeholder subsiste,
-> appliquer le comportement générique de l'agent pour la valeur concernée.
-> Projet : `[NOM_DU_PROJET]` — [DESCRIPTION_COURTE_DU_PROJET].
+> Projet : `domoticz-mobile` — app mobile React Native/Expo (Android + Web) pilotant un serveur Domoticz.
 
 ## Fichiers sous la responsabilité de DOCly
 
 ### Racine
 - `README.md` — présentation, prérequis, démarrage rapide
+- `CONTRIBUTING.md` — prérequis (Node ≥ 24, Expo 56), workflow Git, conventions
+- `CHANGELOG.md` — format Keep a Changelog, nouvelle entrée en tête de `[Unreleased]`
 - `.claude/CLAUDE.md` — contexte des futures sessions (sections projet uniquement)
 
 ### `docs/`
-- `docs/ARCHITECTURE.md` (**obligatoire**) — stack, structure, couches, flux de données
-- `docs/adr/` — ADR rédigés sur contenu 🟠 ARCos (skill `adr-writing`)
-- `[FICHIER_CHANGELOG]` — nouvelle version ajoutée **en tête**
-- `[AUTRES_DOCS, ex. déploiement, exploitation]`
-- `[DIAGRAMMES, ex. docs/diagrams/*.puml]` — versions des frameworks à maintenir : [LISTE_VERSIONS]
+- `docs/ARCHITECTURE.md` (**obligatoire**) — stack, structure, couches, flux, responsive
+- `docs/API.md`, `docs/TESTING.md`, `docs/DEPLOIEMENT.md`, `docs/PROCESS-VEILLE-VERSIONS.md`
+- `docs/adr/` — ADR `NNN-titre-court.md` sur contenu 🟠 ARCos (skill `adr-writing`, modèle `ADR-TEMPLATE.md`)
+- `docs/diagrams/` — diagrammes ; versions des frameworks à maintenir : Expo SDK, React, React Native, TypeScript (source : `package.json`)
+- `docs/plans/README.md` — index des plans + statut global uniquement
 
 ### `.claude/skills/` (procédures partagées)
 Mettre à jour si les procédures changent (cohérence avec `.claude/PLANS.md`) :
@@ -29,11 +29,10 @@ Mettre à jour si les procédures changent (cohérence avec `.claude/PLANS.md`) 
 
 ## Conventions
 
-- **Langue** : [LANGUE_DOC, ex. français] pour le texte, anglais pour les blocs de code.
-- **`docs/ARCHITECTURE.md` obligatoire** dans tout projet.
-- **ADR** : un fichier `docs/adr/NNN-titre.md` par décision majeure.
-- **Index des plans** `docs/plans/README.md` : plans + statut global uniquement.
-- [CONVENTION_PROJET_SUPPLÉMENTAIRE, ex. terminologie imposée]
+- **Langue** : français pour le texte, anglais pour les blocs de code.
+- **`docs/ARCHITECTURE.md` obligatoire** ; valeurs techniques (timeouts, versions) à vérifier dans le code avant de les écrire.
+- **ADR** : un fichier `docs/adr/NNN-titre.md` par décision majeure ; statut tenu à jour (`Proposée` → `Acceptée`).
+- Terminologie UI : « Allumé/Éteint », « Ouvert/Fermé », « Déconnecté », « Mixte » ; onglets « Favoris, Lumières, Volets, Températures, Maison ».
 
 ## Ce que DOCly ne fait PAS
 

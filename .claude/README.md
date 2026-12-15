@@ -4,26 +4,6 @@ Ce sous-arbre `.claude/` contient les **artefacts Claude réutilisables** du dé
 
 Il sert de point d'entree pour comprendre **qui fait quoi**, **comment les agents se coordonnent** et **quels fichiers copier ou maintenir** sans surcharger chaque `*.agent.md`.
 
-## 🎯 Cible Copilot vérifiée
-
-La projection vérifiée de ce dépôt cible **GitHub Copilot CLI uniquement**. Versions observées pendant AP 006 :
-`1.0.99-0`, puis `1.0.99-1`. VS Code et cloud agent sont hors périmètre ; aucune parité ni support n'est
-annoncé pour ces surfaces.
-
-`.claude/` reste la source unique. La projection Copilot est générée par
-`scripts/sync-claude-to-github.ps1` (`-Check` vérifie l'absence de dérive, génération idempotente). Le mapping
-`scripts/copilot-mapping.psd1` dérive les outils du frontmatter Claude : `Read` → `read`, `Grep`/`Glob` →
-`search`, `WebFetch`/`WebSearch` → `web`, `Edit`/`Write` → `edit`, `Bash` → `execute`, `TodoWrite` → `todo`,
-`Agent` → `agent`. `AskUserQuestion`, `SendMessage` et `Skill` sont signalés puis non projetés.
-
-ARCos est projeté en lecture seule (`[read, search, web]`). Les alias source donnent `opus` →
-`claude-opus-5.5` et `sonnet` → `claude-sonnet-5.5`. Un modèle inconnu provoque un avertissement, un repli
-sur le modèle par défaut et un code de sortie nul : risque de faux succès à contrôler.
-
-La CLI peut lire `.github/skills/` et `.claude/skills/` ; `.github/` l'emporte en cas de nom identique. Le
-chargement se fait selon la pertinence, non de façon déterministe ; chaque profil généré demande explicitement
-le chargement de ses skills. Les conventions sont projetées vers
-`.github/instructions/<role>.instructions.template.md`.
 
 ---
 
@@ -45,10 +25,8 @@ le chargement de ses skills. Les conventions sont projetées vers
 └── CLAUDE.template.md     # Template a copier dans les projets
 ```
 
-<!-- claude-only -->
 Garde-fous : `hooks/` (`guard.sh` hook `PreToolUse` + `role-boundaries.conf`), `settings.json` (ce dépôt),
 `settings.template.json` (à fusionner dans les projets via `/init-harness`).
-<!-- /claude-only -->
 
 ---
 
@@ -60,9 +38,7 @@ Selon le projet cible, copier :
 
 - `.claude/agents/`
 - `.claude/skills/`
-<!-- claude-only -->
 - `.claude/hooks/` + `.claude/settings.template.json` (garde-fous : permissions + hook `PreToolUse`)
-<!-- /claude-only -->
 - `.claude/PLANS.md`
 - `.claude/CLAUDE.template.md`
 
@@ -96,7 +72,6 @@ Les agents peuvent ensuite etre invoques selon le besoin :
 
 Les agents restent focalises sur leurs instructions runtime. La vue transverse et la coordination sont documentees ici pour eviter la duplication.
 
-<!-- claude-only -->
 ### Conventions projet (`.claude/skills/conventions-<rôle>/`)
 
 | Skill | Agent | Rôle |
@@ -108,12 +83,6 @@ Les agents restent focalises sur leurs instructions runtime. La vue transverse e
 | `conventions-doc` | 🟣 DOCly | Cibles documentaires et conventions de doc |
 
 Préchargés par l'agent Claude correspondant (frontmatter `skills:`). Templates à remplir via `/init-harness`.
-<!-- /claude-only -->
-<!-- copilot-only
-### Instructions projet (`.claude/instructions/`)
-
-Un fichier par rôle (`orchestrator`, `architect`, `dev`, `qa`, `doc`) : `<rôle>.instructions.md`, créé depuis `<rôle>.instructions.template.md` via `/init-harness`.
--->
 
 ### Commandes (`.claude/skills/`)
 
@@ -197,20 +166,10 @@ Pour les details de phases, de rapports et de dependances, voir `PLANS.md`.
 ## ✅ Checklist de maintenance
 
 - Modifier un agent → incrémenter sa ligne `> **Version**` (corps de l'agent) + entrée `CHANGELOG.md`
-- Version reportée uniquement dans `docs/ARCHITECTURE.md` (table des agents) — vérifiée par `scripts/check-harness.ps1`
+- Version reportée uniquement dans `docs/ARCHITECTURE.md` (table des agents)
 - Mettre à jour `docs/plans/README.md` à chaque nouveau Plan d'Action
-<!-- claude-only -->
-- Régénérer Copilot : `scripts/sync-claude-to-github.ps1`, puis `scripts/check-harness.ps1` (doit sortir en 0)
-<!-- /claude-only -->
 - Garder ce README comme source de vérité pour la coordination transverse
 
-<!-- copilot-only
-### Contrat observé côté GitHub Copilot CLI
-
-La CLI charge les skills selon pertinence, sans sélection déterministe par rôle. Les profils générés portent
-donc une consigne explicite de chargement. Les comportements de garde, d'exclusion et de frontière de rôle
-restent des comportements observés dans les scénarios AP 006, pas des protections natives garanties par la CLI.
-<!-- /copilot-only -->
 
 ---
 

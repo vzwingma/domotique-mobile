@@ -15,16 +15,11 @@ Répondre à `/maina-help` avec les sections ci-dessous, sans lancer de travail.
 - Impose une validation humaine 👤 entre chaque phase (gates #0 → #4)
 - Ne code, ne teste et ne documente pas lui-même : il délègue
 
-<!-- claude-only -->
 **Lancer MAINa** (gates interactifs) :
 - `claude --agent MAINa` — MAINa devient l'agent principal de la session ;
 - ou `/maina <besoin>` — la session courante adopte le protocole MAINa.
 
 En sous-agent, MAINa ne peut pas interroger 👤 : ne pas le déléguer via l'outil `Agent`.
-<!-- /claude-only -->
-<!-- copilot-only
-**Lancer MAINa** : sélectionner l'agent MAINa dans le chat, ou `/maina <besoin>`.
--->
 
 ## 2. Les 5 agents
 
