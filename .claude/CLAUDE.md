@@ -33,7 +33,7 @@ Projet **domoticz-mobile** : architecture multi-agents orchestrée par le **👤
 | 🟢 **QALvin** | Tests nominal / erreurs / limites | Tests verts, couverture, détection de régression |
 | 🟣 **DOCly** | Documentation | README, `docs/`, ADR à jour |
 
-Détails et configuration : `.claude/agents/README.md`. Les sous-agents ne s'adressent pas au 👤 : questions +
+Détails : agents du plugin `prisme`. Les sous-agents ne s'adressent pas au 👤 : questions +
 bloc `handoff` rendus à MAINa, qui les pose au gate.
 
 ---
@@ -52,6 +52,8 @@ Pas de parallélisation entre phases séparées par un gate ; possible *au sein*
 
 🚀 **Lancement** : `claude --agent MAINa` (MAINa agent principal, gates interactifs) ou `/maina <besoin>`.
 Travail ciblé : `/arcos`, `/devon`, `/qalvin`, `/docly` `<demande>` · aide : `/maina-help`.
+Harnais installé comme plugin `prisme` : préfixer agents et commandes (`claude --agent prisme:MAINa`,
+`/prisme:maina`, `/prisme:arcos`…).
 
 ---
 
@@ -138,7 +140,6 @@ Détails complets : `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/TESTING.md`.
 
 ---
 
-## 🗜️ Compact instructions
 ## Vérification qualité SonarCloud (avant PR)
 
 Projet `vzwingma_domotique-mobile`, organisation `vzwingma-github` (`sonar-project.properties`, sources `app`, `components`, `hooks`).
@@ -162,7 +163,7 @@ Aucun des deux accessible → le dire. Jamais annoncer vérification non exécut
 
 ---
 
-## Compaction en session de Plan d'Action
+## 🗜️ Compact instructions
 
 Lors d'un `/compact` (ou compaction automatique) en session de Plan d'Action, conserver en ≤ 200 mots :
 plan courant (numéro, titre, statut), phase active + tâches restantes + agent, décisions validées (gates),
@@ -184,4 +185,4 @@ En cas de doute → demander confirmation au 👤 Développeur humain. Opératio
 
 **Application déterministe** (pas seulement déclarative) :
 - `.claude/settings.json` → `permissions.deny` (commandes destructives Bash/PowerShell, fichiers sensibles, fichiers `.env*` en `Read()`/`Edit()`) ; `ask` pour `git rm`.
-- Hook `PreToolUse` `.claude/hooks/guard.sh` → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL) et les **frontières de rôle** (`.claude/hooks/role-boundaries.conf`).
+- Hook `PreToolUse` `guard.sh` fourni par le plugin `prisme` → bloque les formes que les règles ne voient pas (`sh -c "rm …"`, `/bin/rm`, `git -C . reset --hard`, SQL) et les **frontières de rôle** (`role-boundaries.conf` du plugin ; surcharge possible via `.claude/hooks/role-boundaries.conf`).
