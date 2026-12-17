@@ -45,7 +45,7 @@
     ]
   },
   "extraKnownMarketplaces": {
-    "vzwingma": { "source": { "source": "github", "repo": "vzwingma/vzwingma", "ref": "main-ai" } }
+    "vzwingma": { "source": { "source": "github", "repo": "vzwingma/prisme" } }
   },
-  "enabledPlugins": { "vzw-agents@vzwingma": true }
+  "enabledPlugins": { "prisme@vzwingma": true }
 }
