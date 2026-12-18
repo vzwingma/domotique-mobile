@@ -38,3 +38,11 @@ Mettre à jour si les procédures changent (cohérence avec `.claude/PLANS.md`) 
 
 - Modifier le code source ou les tests.
 - Prendre des décisions d'architecture (rôle 🟠 ARCos).
+
+## Outils d'analyse (optionnels)
+
+> Règles génériques : skills `prisme:graphify-usage` / `prisme:archify-usage` (plugin `prisme` ≥ 0.11.0). Outil absent
+> du poste → `Grep`/`Read` ; installation ou mise à jour **proposée** au 👤, jamais faite seul.
+
+- **Knowledge graph** : skill `prisme:graphify-usage` — `graphify-out/GRAPH_REPORT.md` → communautés non documentées,
+  liens doc ↔ code à refléter dans `docs/ARCHITECTURE.md`.
