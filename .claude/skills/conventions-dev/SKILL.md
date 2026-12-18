@@ -48,3 +48,11 @@ npm run validate:expo                # expo-doctor, obligatoire si package.json 
 - Modifier les fichiers de test `**/__tests__/**`, `*.test.ts(x)` (rôle 🟢 QALvin).
 - Mettre à jour `README.md`, `CHANGELOG.md`, `docs/` ou les instructions d'agents (rôle 🟣 DOCly).
 - Introduire une dépendance ou un pattern structurant sans tâche 🟠 ARCos dans le Plan d'Action.
+
+## Outils d'analyse (optionnels)
+
+> Règles génériques : skills `prisme:graphify-usage` / `prisme:archify-usage` (plugin `prisme` ≥ 0.11.0). Outil absent
+> du poste → `Grep`/`Read` ; installation ou mise à jour **proposée** au 👤, jamais faite seul.
+
+- **Knowledge graph** : skill `prisme:graphify-usage` — avant de toucher `DomoticzContextProvider`, `ClientHTTP.service.ts` (`callDomoticz()`), modèles `app/models/` : `graphify explain` / `path` ;
+  impacts hors périmètre → `handoff`.

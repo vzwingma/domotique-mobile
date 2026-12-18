@@ -130,6 +130,16 @@ Détails complets : `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/TESTING.md`.
 
 ---
 
+## 🕸️ Outils d'analyse (Graphify, Archify)
+
+- **Graphify** : graphe dans `graphify-out/` (local, ignoré par git). Question structurelle (impact, appelants, liens
+  doc ↔ code) → graphe d'abord ; skill **`prisme:graphify-usage`**, valeurs projet dans `conventions-<rôle>`.
+  Graphe = carte, pas vérité. Graphe ancien ou fin de plan → mise à jour **proposée** au 👤.
+- **Archify** : non installé ; skill **`prisme:archify-usage`**. Installation proposée au 👤 si une analyse
+  d'architecture aurait servi.
+
+---
+
 ## État du Projet et Points d'Attention
 
 - CI : GitHub Actions (lint + tests + coverage) + job `sonarqube-scan` (SonarCloud, aussi sur PR vers `main`/`develop`)
